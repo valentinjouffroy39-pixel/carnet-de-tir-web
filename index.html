@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#181818">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet de tir</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet de tir">
+<style>
+:root{--bg:#f3f3f1;--surface:#fff;--surface2:#ebebe7;--ink:#181818;--muted:#5c5c58;--line:#dcdcd6;--accent:#e51a22;--on-accent:#fff;--gold:#ffdd0e;--blue:#0079a6;--ok:#1b7a4b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101010;--surface:#1b1b1b;--surface2:#262626;--ink:#f1f1ee;--muted:#a8a8a2;--line:#343434;--accent:#ff6a5c;--on-accent:#1b0a08;--gold:#ffc83d;--blue:#3cc8f5;--ok:#5fd39a}}
+:root[data-theme="dark"]{--bg:#101010;--surface:#1b1b1b;--surface2:#262626;--ink:#f1f1ee;--muted:#a8a8a2;--line:#343434;--accent:#ff6a5c;--on-accent:#1b0a08;--gold:#ffc83d;--blue:#3cc8f5;--ok:#5fd39a}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <img src="logo-lacuzon.png" alt="Logo des Archers de Lacuzon" width="50" height="54" class="logo">
+      <div><h1>Carnet de tir</h1><div class="club">Archers de Lacuzon · 1re Cie de Morez</div></div>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Changer de thème clair/sombre" title="Thème">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="view-seances" class="view" aria-label="Séances"></section>
+    <section id="view-manuel" class="view" aria-label="Manuel de l'arc" hidden></section>
+    <section id="view-fleches" class="view" aria-label="Choisir et monter ses flèches" hidden></section>
+    <section id="view-chrono" class="view" aria-label="Chrono de concours" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#seances" data-tab="seances">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+      <span>Séances</span>
+    </a>
+    <a href="#manuel" data-tab="manuel">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
+      <span>Manuel</span>
+    </a>
+    <a href="#fleches" data-tab="fleches">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 20 4"/><path d="M14 4h6v6"/><path d="M3 21l1.5-5.5M3 21l5.5-1.5"/></svg>
+      <span>Flèches</span>
+    </a>
+    <a href="#chrono" data-tab="chrono">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5"/><path d="M9.5 3h5"/><path d="M12 3v3"/><path d="M18.5 6.5l1.5-1.5"/></svg>
+      <span>Chrono</span>
+    </a>
+  </nav>
+</div>
+
+<!-- Éditeur de photo (plein écran) -->
+<div id="editor" hidden role="dialog" aria-modal="true" aria-label="Éditeur de photo">
+  <div class="ed-top">
+    <button id="edClose" class="btn ghost small" type="button">Terminer</button>
+    <div id="edTitle" class="ed-title">Photo</div>
+    <button id="edGrid" class="icon-btn" type="button" aria-label="Afficher ou masquer les anneaux" title="Anneaux">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>
+    </button>
+  </div>
+  <div class="ed-stage" id="edStage">
+    <canvas id="edCanvas"></canvas>
+    <div id="edHint" class="ed-hint"></div>
+    <canvas id="edLoupe" class="ed-loupe" width="120" height="120" hidden></canvas>
+    <div class="ed-zoom">
+      <button id="edZin" class="icon-btn solid" type="button" aria-label="Zoom avant">+</button>
+      <button id="edZout" class="icon-btn solid" type="button" aria-label="Zoom arrière">−</button>
+      <button id="edFit" class="icon-btn solid" type="button" aria-label="Voir toute la photo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ed-panel">
+    <div class="seg" role="tablist" aria-label="Étape">
+      <button id="edModeCal" type="button" role="tab">1 · Caler la cible</button>
+      <button id="edModeArr" type="button" role="tab">2 · Placer les flèches</button>
+    </div>
+    <div id="edChips" class="chips" aria-label="Flèches placées"></div>
+    <div class="ed-actions">
+      <button id="edUndo" class="btn ghost small" type="button">↶ Annuler</button>
+      <button id="edMiss" class="btn ghost small" type="button">Manquée</button>
+      <button id="edRecal" class="btn ghost small" type="button">Recaler</button>
+    </div>
+    <div id="edSel" class="ed-sel" hidden></div>
+  </div>
+</div>
+
+<div id="sheetHost"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:16px">Cette appli a besoin de JavaScript.</p></noscript>
+
+<script src="util.js"></script>
+<script src="score.js"></script>
+<script src="store.js"></script>
+<script src="editor.js"></script>
+<script src="sessions.js"></script>
+<script src="figures.js"></script>
+<script src="manual.js"></script>
+<script src="rules.js"></script>
+<script src="arrows.js"></script>
+<script src="watch.js"></script>
+<script src="timer.js"></script>
+<script src="app.js"></script>
+<script>
+  // Fonctionnement hors ligne : les fichiers de l'appli sont gardés sur le téléphone
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
