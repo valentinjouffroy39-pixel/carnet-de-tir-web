@@ -1,4 +1,4 @@
-/* Le canard de la 1re Cie : mascotte qui guide l'archer (bulles, conseils, encouragements) */
+/* Pioupiou, le caneton de la 1re Cie : mascotte qui guide l'archer (bulles, conseils, encouragements) */
 (function(){
   const CT = window.CT, h = CT.h;
   const IMG = 'canard.png';
@@ -13,13 +13,13 @@
       if (c == null) return;
       bubble.append(typeof c === 'string' ? h('p', { text: c }) : c);
     });
-    const av = h('div', { class: 'duck-av', 'aria-hidden': 'true' }, h('img', { src: IMG, alt: '', width: '76', height: '69', decoding: 'async' }));
+    const av = h('div', { class: 'duck-av', 'aria-hidden': 'true', title: 'Pioupiou' }, h('img', { src: IMG, alt: '', width: '76', height: '69', decoding: 'async' }));
     return h('div', { class: 'duck' + (opts.small ? ' small' : '') + (opts.flip ? ' flip' : '') + (opts.cls ? ' ' + opts.cls : ''), 'data-mood': opts.mood || 'happy' }, av, bubble);
   };
 
-  /* Astuce des fiches : « Le conseil du canard » */
+  /* Astuce des fiches : « Le conseil de Pioupiou » */
   CT.duckTip = function(text){
-    return CT.duck(text, { title: 'Le conseil du canard', small: true, cls: 'duck-tip', mood: 'think' });
+    return CT.duck(text, { title: 'Le conseil de Pioupiou', small: true, cls: 'duck-tip', mood: 'think' });
   };
 
   /* Remplace le paragraphe d'introduction d'une vue par une bulle du canard */
@@ -35,7 +35,7 @@
     const hr = new Date().getHours();
     const salut = hr < 6 ? 'Encore debout ?' : hr < 12 ? 'Bonjour, archer !' : hr < 18 ? 'Salut, archer !' : 'Bonsoir, archer !';
     let msg;
-    if (!list.length) msg = 'Je suis le canard de la 1re Cie. Créez votre première séance : vous photographiez le blason, vous touchez chaque flèche, et je compte les points pour vous.';
+    if (!list.length) msg = 'Coin ! Moi c’est Pioupiou, le caneton de la 1re Cie. Créez votre première séance : vous photographiez le blason, vous touchez chaque flèche, et je compte les points pour vous.';
     else if (lastAvg != null && prevAvg != null && lastAvg > prevAvg + 0.05) msg = 'Votre dernière séance est meilleure que la précédente (' + CT.num(lastAvg, 1) + ' par flèche). On continue sur cette lancée ?';
     else if (lastAvg != null && prevAvg != null && lastAvg < prevAvg - 0.05) msg = 'La dernière séance était un peu en dessous. Pas de panique : regardez le nuage de points, il dit souvent quoi corriger.';
     else msg = pick(['Prêt pour une nouvelle volée ? Touchez « Nouvelle séance » pour commencer.',
