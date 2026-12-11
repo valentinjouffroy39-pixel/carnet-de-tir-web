@@ -322,5 +322,5 @@
     ] });
   }
 
-  CT.sessionsUI = { render, goList, goDetail };
+  CT.sessionsUI = { render, goList, goDetail, newSession: () => sessionForm() };
 })();

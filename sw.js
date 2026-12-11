@@ -1,5 +1,5 @@
-// Cache hors ligne du Carnet de tir (version bedf7cc3fb)
-const CACHE = 'carnet-tir-bedf7cc3fb';
+// Cache hors ligne du Carnet de tir (version cc4b80df59)
+const CACHE = 'carnet-tir-cc4b80df59';
 const FILES = [
   './',
   './app.js',
@@ -22,6 +22,7 @@ const FILES = [
   './fonts/barlow-latin-ext-600-normal.woff2',
   './fonts/bebas-neue-latin-400-normal.woff2',
   './fonts/bebas-neue-latin-ext-400-normal.woff2',
+  './home.js',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',

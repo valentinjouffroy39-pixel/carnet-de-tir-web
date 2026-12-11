@@ -1,14 +1,14 @@
-/* Démarrage : navigation par onglets (#seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
+/* Démarrage : navigation par onglets (#accueil, #seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
 (function(){
   const CT = window.CT;
-  const TABS = ['manuel', 'seances', 'chrono'];
+  const TABS = ['accueil', 'seances', 'chrono', 'manuel'];
   const ALIAS = { fleches: ['manuel', 'arrows'], reglements: ['manuel', 'rules'], reglages: ['manuel', 'manual'] };
   let current = null;
 
   function show(name){
     const al = ALIAS[name];
     if (al){ name = al[0]; if (CT.rulesUI.setMode) CT.rulesUI.setMode(al[1]); }
-    if (!TABS.includes(name)) name = 'manuel'; // page d'accueil : le Manuel
+    if (!TABS.includes(name)) name = 'accueil'; // page d'accueil générale
     TABS.forEach(t => {
       const sec = document.getElementById('view-' + t); if (sec) sec.hidden = t !== name;
     });
@@ -17,6 +17,7 @@
     });
     if (current !== name){ window.scrollTo(0, 0); current = name; }
     if (name === 'seances') CT.sessionsUI.render();
+    if (name === 'accueil') CT.homeUI.render();
   }
   function route(){ show((location.hash || '').replace('#', '')); }
 
