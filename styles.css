@@ -325,3 +325,4 @@ main{padding-top:14px}
 .mlist{margin:8px 0 4px}
 .mlist dt{font-weight:700;margin-top:8px}
 .mlist dd{margin:2px 0 0;color:var(--ink)}
+.rtab td{white-space:nowrap}

@@ -274,7 +274,7 @@
         d: ['Il n’y a pas d’âge ni de calendrier imposé : chacun avance à son rythme, avec l’entraîneur du club.'],
         steps: [
           'Initiation avec le matériel du club : arc d’initiation à faible puissance, apprentissage de la sécurité et du geste.',
-          'Pass’Arc : évaluation de l’apprentissage, décernée par le club lors d’une évaluation spécifique.',
+          'Pass’Arc : évaluation et valorisation de l’apprentissage, décernée par le club (ou une structure extra-fédérale) lors d’une évaluation spécifique.',
           'Plumes de progression (surtout pour les U11 et U13, ouvertes aux débutants) : précision et régularité à 10 m.',
           'Flèches de progression : la distance augmente de flèche en flèche, de 10 m jusqu’aux distances de concours.',
           'Premiers concours, souvent en salle à 18 m, puis en extérieur : l’onglet Chrono vous prépare au rythme des volées.',
@@ -285,7 +285,7 @@
         d: ['Sur blason de 80 cm, en 3 volées de 6 flèches (18 flèches), avec un arc classique. À part la plume blanche, le score doit être réussi plusieurs fois.'],
         table: [['Plume', 'Distance', 'Score', 'Nombre de fois'],
           ['Blanche', '10 m', '100 pts', '1'], ['Noire', '10 m', '110 pts', '2'], ['Bleue', '10 m', '120 pts', '3'], ['Rouge', '10 m', '130 pts', '4'], ['Jaune', '10 m', '140 pts', '5']],
-        tableCap: 'Les moins de 10 ans peuvent valider les plumes blanche et noire à la distance de leur âge (7 m à 7 ans, par exemple). À partir de la plume bleue, tout se tire à 10 m. Un même score peut compter pour plusieurs plumes.' },
+        tableCap: 'Les moins de 10 ans peuvent valider les plumes blanche et noire à la distance de leur âge (7 m à 7 ans, par exemple). À partir de la plume bleue, tout se tire à 10 m. Un même score peut compter pour plusieurs plumes. Source : FFTA, Règlements sportifs et arbitrage, saison 2027, p. 83.' },
       { id: 'ev-fleches', t: 'Le passage des flèches', tags: ['passage de flèche', 'flèche blanche', 'noire', 'bleue', 'rouge', 'jaune', 'bronze', 'argent', 'or', '280'],
         d: ['Le passage se tire en 6 volées de 6 flèches (36 flèches, 360 points au maximum), sur les blasons officiels. Il est ouvert à tous, du débutant à l’archer confirmé.'],
         table: [['Flèche', 'Arc classique', 'Arc à poulies'],
@@ -297,7 +297,7 @@
           ['Bronze', '40 m · 80 cm · 280 pts', '40 m · 80 cm · 310 pts'],
           ['Argent', '60 m · 122 cm · 280 pts', '50 m · 80 cm · 310 pts'],
           ['Or', '70 m · 122 cm · 280 pts', '50 m · 80 cm · 330 pts']],
-        tableCap: 'Source : Règlements généraux de la FFTA (édition février 2023). La FFTA a publié une nouvelle version de ses règlements pour la saison 2027 : vérifiez le barème en vigueur sur ffta.fr. Le règlement ne donne pas de barème pour l’arc nu.',
+        tableCap: 'Source : FFTA, Règlements sportifs et arbitrage, saison 2027 (version novembre 2026), Règlements généraux art. F.2, p. 84. 280 points en arc classique à toutes les distances ; à poulies, 280 points jusqu’à 30 m, puis 310 à 40 m et 330 à 50 m. Le règlement ne donne pas de barème pour l’arc nu.',
         by: {
           recurve: 'Visez d’abord la régularité : 280 sur 36 flèches, c’est une moyenne d’environ 7,8 points par flèche. Quand vous groupez dans le rouge à une distance, essayez la suivante.',
           poulies: 'Jusqu’à la flèche jaune, même barème que l’arc classique ; à partir de la bronze, les scores demandés sont plus élevés et les distances s’arrêtent à 50 m sur 80 cm.',

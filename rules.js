@@ -6,7 +6,7 @@
     waB3: { t: 'World Archery — Livre 3, Tir sur cible (version du 13 mars 2026)', u: 'https://extranet.worldarchery.sport/documents/index.php/?doc=7626&inline=1' },
     waB2: { t: 'World Archery — Livre 2, Épreuves (version du 15 août 2026)', u: 'https://extranet.worldarchery.sport/documents/index.php/?doc=7776&inline=1' },
     wa11: { t: 'World Archery — test de l’anneau à 11 points (Antalya 2025)', u: 'https://www.worldarchery.sport/news/202001/11-11-11-great-big-rule-change-test-world-cup-antalya' },
-    ffRS: { t: 'FFTA — Règlements sportifs, version juillet 2026', u: 'https://www.ffta.fr/actualites/reglements-sportifs-version-juillet-2026-en-ligne' },
+    ffRS: { t: 'FFTA — Règlements sportifs et arbitrage, saison 2027 (version novembre 2026)', u: 'https://www.ffta.fr/actualites/reglements-sportifs-version-juillet-2026-en-ligne' },
     ffExt: { t: 'FFTA — Règlements sportifs, extrait (édition décembre 2024)', u: 'https://www.ffta.fr/sites/default/files/2025-05/Extrait%20RF%20et%20MPF%20pour%20Site%20internet.pdf' },
     ffSalle: { t: 'FFTA — Le tir à 18 m', u: 'https://www.ffta.fr/pratiquer/disciplines-officielles-et-nouvelles-pratiques/le-tir-en-salle' },
     ffTAE: { t: 'FFTA — Le Tir à l’Arc Extérieur', u: 'https://www.ffta.fr/pratiquer/disciplines-officielles-et-nouvelles-pratiques/le-tir-larc-exterieur' },
@@ -14,26 +14,52 @@
   };
 
   const FFTA = [
-    { id: 'r-cat', t: 'Catégories d’âge', src: ['ffExt', 'ffTAE'],
-      d: ['Les catégories sont : U11, U13, U15, U18, U21, Senior 1, Senior 2, Senior 3, plus une catégorie Scratch. Le surclassement est possible.',
-        'En para-tir à l’arc : Open, Fédéral, Challenge, Critérium, W1, Sup1, Sup2, HV Libre, HV1 et HV2/3.',
-        'Trois types d’arcs sont classés : arc classique, arc à poulies et arc nu.'] },
-    { id: 'r-salle', t: 'Tir à 18 m (salle)', src: ['ffSalle', 'ffExt', 'waB2'],
-      d: ['Distance officielle : 18 m. Qualification en 2 séries de 60 flèches au maximum (2 × 60 ou 3 × 60), soit 20 volées de 3 flèches par série de 60.',
-        'Blasons officiels : 60 cm pour les U13 et U15, 40 cm pour les U18, U21 et adultes. Le trispot n’a que les zones 6 à 10, et on tire une flèche par spot.',
-        'À l’arc à poulies, seul le 10 intérieur vaut 10 et le reste du jaune vaut 9 (règle World Archery).'],
-      tip: 'L’onglet Chrono reproduit ce format : 3 flèches en 2 minutes, avec les lignes AB et CD.' },
-    { id: 'r-tae', t: 'Tir à l’Arc Extérieur : distances officielles', src: ['ffTAE', 'ffDist'],
+    { id: 'r-cat', t: 'Catégories d’âge', src: ['ffRS'], ref: 'Règlements généraux, art. C.3.1, p. 43, et catégories reconnues, p. 51',
+      d: ['L’âge pris en compte est celui atteint dans l’année civile de la licence. La saison va du 1er septembre au 31 août.'],
+      table: [['Catégorie', 'Âge'], ['U11', '10 ans et moins'], ['U13', '11 et 12 ans'], ['U15', '13 et 14 ans'], ['U18', '15, 16 et 17 ans'], ['U21', '18, 19 et 20 ans'], ['Senior 1', '21 à 39 ans'], ['Senior 2', '40 à 59 ans'], ['Senior 3', '60 ans et plus']],
+      tip: 'Les U11 tirent avec des arcs classiques de faible puissance (20 lb au plus, marqués sur les branches), avec un centre de cible à 1,10 m au plus du sol.' },
+    { id: 'r-salle', t: 'Tir à 18 m (salle)', src: ['ffRS'], ref: 'Tir à 18 m, art. II.A.7.1 à II.A.7.6, p. 238 à 240',
+      d: ['Chaque épreuve se tire en 60 flèches, à 18 m ou à 25 m. Le concours combiné enchaîne 2 × 25 m puis 2 × 18 m.',
+        'Arcs admis : classique, à poulies, nu, ainsi que droit, traditionnel et à poulies nu (ces trois derniers ne sont pas ouverts au championnat de France).'],
+      table: [['Catégorie', '18 m', '25 m', 'Blason'],
+        ['Classique U11', '60 cm (à 10 m)', '—', 'unique'], ['Classique U13', '60 cm', '80 cm', 'unique'], ['Classique U15', '60 cm', '80 cm', 'unique ou triple'],
+        ['Classique U18 à S3', '40 cm', '60 cm', 'unique ou triple'], ['Poulies U15 à S3', '40 cm', '60 cm', 'triple'],
+        ['Arc nu U13/U15', '60 cm', '80 cm', 'unique'], ['Arc nu U18/U21 et S1 à S3', '40 cm', '60 cm', 'unique']],
+      tableCap: 'Les blasons triples peuvent être verticaux ou triangulaires ; au championnat de France, ils sont obligatoirement verticaux.',
+      tip: 'Duels : en classique, au meilleur des 5 sets de 3 flèches ; à poulies, 5 volées de 3 flèches au score cumulé. L’onglet Chrono reproduit le rythme des volées.' },
+    { id: 'r-tae', t: 'Tir à l’Arc Extérieur : distances', src: ['ffRS'], ref: 'Tir à l’Arc Extérieur, art. II.A.7.1, p. 123',
+      d: ['Distances internationales : 72 flèches (2 × 36). Blason de 80 cm « 1-X » (complet) ou « 5-X » (réduit à 6 zones, à poulies).'],
       table: [['Catégorie', 'Arc classique', 'Arc à poulies'],
-        ['U11', '20 m · 80 cm', '—'], ['U13', '30 m · 80 cm', '—'], ['U15', '40 m · 80 cm', 'voir règlement'],
-        ['U18', '60 m · 122 cm', '50 m · 80 cm (6 zones)'], ['U21', '70 m · 122 cm', '50 m · 80 cm (6 zones)'],
-        ['Senior 1 et 2', '70 m · 122 cm', '50 m · 80 cm (6 zones)'], ['Senior 3', '60 m · 122 cm', '50 m · 80 cm (6 zones)']],
-      d: ['Le blason de 122 cm a un 10 de 12,2 cm de diamètre. Le TAE national se tire aussi à 50 m sur blason de 122 cm.'] },
-    { id: 'r-10p', t: 'Le 10+ dans les classements FFTA', src: ['ffExt'],
-      d: ['Les résultats FFTA comptent les 10 et les 10+ (le petit cercle intérieur, appelé X en anglais). Ils servent à départager les égalités et les records : c’est ce que l’appli compte dans « dont 10+ ».'] },
-    { id: 'r-2027', t: 'Saison 2027 : nouvelle version des règlements', src: ['ffRS'],
-      d: ['La FFTA a publié une nouvelle version de ses règlements sportifs, datée de juillet 2026. Elle s’applique aux compétitions de la saison 2027.'],
-      warn: 'Consultez toujours la version en vigueur et le mandat du concours : les organisateurs y précisent les blasons, les horaires et le rythme de tir.' }
+        ['U11', '20 m · 80 cm', '—'], ['U13', '30 m · 80 cm', '40 m · 80 cm'], ['U15', '40 m · 80 cm', '40 m · 80 cm'],
+        ['U18', '60 m · 122 cm', '50 m · 80 cm (6 zones)'], ['U21, S1, S2', '70 m · 122 cm', '50 m · 80 cm (6 zones)'], ['Senior 3', '60 m · 122 cm', '50 m · 80 cm (6 zones)']],
+      table2: [['Catégorie', 'Classique', 'Arc nu', 'Poulies'],
+        ['U11', '15 m · 80 cm', '—', '—'], ['U13', '20 m · 80 cm', '30 m · 80 cm', '30 m · 80 cm'], ['U15', '30 m · 80 cm', '30 m · 80 cm', '30 m · 80 cm'],
+        ['U18, U21', '50 m · 122 cm', '50 m · 122 cm', '50 m · 122 cm'], ['S1, S2, S3', '50 m · 122 cm', '50 m · 122 cm', '50 m · 122 cm']],
+      table2Cap: 'Distances nationales. Les distances courtes des jeunes ne valent que jusqu’au niveau régional ; pour les U11 et U13 en classique, le centre du blason est à 1,10 m.' },
+    { id: 'r-10p', t: 'Le 10+ et les égalités', src: ['ffRS'], ref: 'Règlements sportifs et arbitrage, saison 2027',
+      d: ['Les résultats FFTA comptent les 10 et les 10+ (le petit cercle intérieur, appelé X en anglais). Ils servent à départager les égalités : c’est ce que l’appli compte dans « dont 10+ ».'] },
+    { id: 'r-2027', t: 'Ce qui change pour la saison 2027', src: ['ffRS'], ref: 'Liste des changements, p. 2 et 3',
+      d: ['La version de novembre 2026 des Règlements sportifs et arbitrage s’applique à toutes les compétitions de la saison 2027.'],
+      steps: [
+        'L’arc chasse devient l’arc traditionnel ; plusieurs points d’ancrage y sont désormais possibles.',
+        'Tir à 18 m : les arcs nus tirent uniquement sur blason unique, comme au niveau international.',
+        'Simplification de la règle sur les amortisseurs de branches (arc classique et arc à poulies).',
+        'Clarification de l’usage de la main comme repose-flèche en arc droit et arc traditionnel.',
+        'Les interprétations complètent désormais le règlement sans prévaloir sur lui.',
+        'Équipes et doubles mixtes en campagne, nature et 3D : classement établi à partir des classements individuels.'
+      ],
+      warn: 'Lisez toujours le mandat du concours : l’organisateur y précise les blasons, les horaires et le rythme de tir.' },
+    { id: 'r-viseur', t: 'Viseur : ce que dit le règlement FFTA', src: ['ffRS'], ref: 'Règlements généraux, art. G.3.1 à G.3.6, p. 86 à 97',
+      by: {
+        recurve: 'Un seul système de visée, sans prisme, verre grossissant, niveau ni pièce électrique ou électronique, avec un seul point de visée. Le point de visée (tunnel, tige ou fibre) ne doit pas dépasser 2 cm dans la ligne de vision ; une fibre optique doit se courber après 2 cm au plus, l’autre bout hors de la vue, et ne donner qu’un seul point lumineux. La fibre et le tunnel se mesurent séparément. Réglages latéral et vertical, rallonge et réglette des distances permis. Sur les parcours, aucune partie du viseur ne peut être modifiée.',
+        poulies: 'Viseur réglable latéralement et verticalement, avec niveau, verres grossissants et prismes permis, ainsi qu’une extension. Points en fibre optique permis, éclairés au besoin par une source chimique encastrée. Viseurs « peep elimination » permis sauf sur les parcours. En campagne, 3D et nature, plusieurs points de visée sont permis, mais aucune modification en cours de parcours sur distances inconnues.',
+        barebow: 'Aucun viseur, ni marque de visée, défaut ou pièce dans la zone de la fenêtre pouvant servir à viser. Même règle pour l’arc droit, l’arc traditionnel et l’arc à poulies nu.'
+      } },
+    { id: 'r-electro', t: 'Téléphone, montre et appareils électroniques', src: ['ffRS'], ref: 'Règlements généraux, art. G.4, p. 98 et 99',
+      d: ['Interdits : tout appareil électronique ou électrique fixé sur le matériel, les communications vocales, casques et réducteurs de bruit devant la ligne d’attente ou sur les parcours, les télémètres et toute note ou mémoire servant à estimer les distances.',
+        'Permis : les montres et capteurs qui suivent les données physiologiques (rythme cardiaque), s’ils ne gênent pas la vue des autres.',
+        'Sauf dans les disciplines de parcours (campagne, nature, 3D), le téléphone est permis devant la ligne d’attente, avec un logiciel qui sert seulement à noter les impacts comme sur papier. Aucun logiciel d’aide au réglage du viseur n’est permis où que ce soit sur le terrain.'],
+      warn: 'Sur un parcours (campagne, nature, 3D), pas de téléphone. En compétition sur cible, n’utilisez pas les conseils de correction du viseur du Carnet de tir sur le terrain.' }
   ];
 
   const WA = [
@@ -82,9 +108,10 @@
         'Dans le règlement général en vigueur, le X reste un 10 qui sert à départager. Vérifiez le règlement de chaque épreuve.'] }
   ];
 
-  function srcNode(keys){
+  function srcNode(keys, ref){
     return h('div', { class: 'src' }, h('b', { text: 'Source officielle' }),
-      keys.map(k => h('a', { href: SRC[k].u, target: '_blank', rel: 'noopener', text: SRC[k].t })));
+      keys.map(k => h('a', { href: SRC[k].u, target: '_blank', rel: 'noopener', text: SRC[k].t })),
+      ref ? h('span', { class: 'muted', text: ref }) : null);
   }
   function itemNode(it, style){
     const det = h('details', { class: 'item', id: it.id });
@@ -97,6 +124,15 @@
         h('thead', null, h('tr', null, head.map(c => h('th', { text: c })))),
         h('tbody', null, rows.map(r => h('tr', null, r.map((c, i) => h(i ? 'td' : 'th', { text: c }))))))));
     }
+    if (it.tableCap) body.append(h('p', { class: 'muted small', text: it.tableCap }));
+    if (it.table2){
+      const [head2, ...rows2] = it.table2;
+      body.append(h('div', { class: 'rtab-wrap' }, h('table', { class: 'rtab' },
+        h('thead', null, h('tr', null, head2.map(c => h('th', { text: c })))),
+        h('tbody', null, rows2.map(r => h('tr', null, r.map((c, i) => h(i ? 'td' : 'th', { text: c }))))))));
+      if (it.table2Cap) body.append(h('p', { class: 'muted small', text: it.table2Cap }));
+    }
+    if (it.steps) body.append(h('ol', { class: 'steps' }, it.steps.map(t => h('li', { text: t }))));
     if (it.by){
       const by = h('div', { class: 'by' });
       ['poulies', 'recurve', 'barebow'].forEach(k => { if (it.by[k] && (style === 'all' || style === k)) by.append(h('div', { class: 'b ' + k }, h('span', { class: 'badge ' + k, text: CT.BOW_NAMES[k] }), h('p', { text: it.by[k] }))); });
@@ -104,7 +140,7 @@
     }
     if (it.tip) body.append(h('div', { class: 'tip' }, h('b', { text: 'Astuce' }), it.tip));
     if (it.warn) body.append(h('div', { class: 'warn' }, h('b', { text: 'Attention' }), it.warn));
-    body.append(srcNode(it.src));
+    body.append(srcNode(it.src, it.ref));
     det.append(body);
     return det;
   }
@@ -120,11 +156,11 @@
     function fillRules(){
       CT.clear(rules);
       rules.append(h('p', { class: 'muted small', text: 'Résumé des points utiles à l’entraînement, avec un lien vers le texte officiel sous chaque fiche. En cas de doute, c’est le texte officiel et l’arbitre qui font foi.' }));
-      rules.append(h('h3', { class: 'rhead', text: 'Fédération Française de Tir à l’Arc (FFTA)' }));
+      rules.append(h('h3', { class: 'rhead', text: 'FFTA — saison 2027' }));
       FFTA.forEach(it => rules.append(itemNode(it, style())));
       rules.append(h('h3', { class: 'rhead', text: 'World Archery (règlement international)' }));
       WA.forEach(it => rules.append(itemNode(it, style())));
-      rules.append(h('p', { class: 'foot', text: 'Textes consultés en décembre 2026. Les règlements évoluent chaque saison : vérifiez la version en vigueur avant une compétition.' }));
+      rules.append(h('p', { class: 'foot', text: 'FFTA : Règlements sportifs et arbitrage, version novembre 2026, applicable à la saison 2027. World Archery : Livre 3, version du 13 mars 2026. Les règlements évoluent chaque saison : vérifiez la version en vigueur avant une compétition.' }));
     }
     const sw = h('div', { class: 'seg mode-switch', role: 'tablist', 'aria-label': 'Contenu du manuel' });
     const b1 = h('button', { type: 'button', class: 'opt', role: 'tab', 'aria-selected': 'true', 'aria-pressed': 'true', text: 'Réglages et matériel' });
