@@ -1,7 +1,7 @@
 /* Démarrage : navigation par onglets (#accueil, #seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
 (function(){
   const CT = window.CT;
-  const TABS = ['accueil', 'seances', 'chrono', 'manuel'];
+  const TABS = ['accueil', 'defis', 'seances', 'chrono', 'manuel'];
   const ALIAS = { fleches: ['manuel', 'arrows'], reglements: ['manuel', 'rules'], reglages: ['manuel', 'manual'] };
   let current = null;
 
@@ -12,12 +12,14 @@
     TABS.forEach(t => {
       const sec = document.getElementById('view-' + t); if (sec) sec.hidden = t !== name;
     });
+    const tabName = name === 'defis' ? 'accueil' : name;   // les Défis s'ouvrent depuis l'accueil
     CT.$$('.tabbar a').forEach(a => {
-      if (a.dataset.tab === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.tab === tabName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (current !== name){ window.scrollTo(0, 0); current = name; }
     if (name === 'seances') CT.sessionsUI.render();
     if (name === 'accueil') CT.homeUI.render();
+    if (name === 'defis') CT.defisUI.render();
   }
   function route(){ show((location.hash || '').replace('#', '')); }
 

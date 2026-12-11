@@ -448,3 +448,41 @@ details.item[open]>summary{background:var(--y-tint)}
 .hlast .big{font-size:2.2rem;line-height:1}
 .home-tip{margin-top:18px}
 .home-tip .btn{margin-top:8px;white-space:normal;text-align:left;justify-content:flex-start}
+
+/* ---------- Défis ---------- */
+.dgames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgame{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit}
+.dgame:active{transform:scale(.98)}
+.dgame .di{font-size:1.7rem;line-height:1;width:46px;height:46px;border-radius:50%;background:var(--y-soft);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.dgame .dt{font-weight:700;font-size:1.05rem}
+.dgame .ds{font-size:.82rem;color:var(--muted);line-height:1.25}
+.dgame .dr{margin-top:6px;font-size:.78rem;font-weight:700;background:var(--brand-y);color:var(--brand-k);border-radius:999px;padding:2px 9px}
+.dbadges{display:grid;gap:8px}
+.dbadge{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.dbadge .bi{font-size:1.5rem;line-height:1;filter:grayscale(1);opacity:.6}
+.dbadge.got{background:linear-gradient(135deg,var(--y-soft),var(--surface) 75%);border-color:var(--brand-y)}
+.dbadge.got .bi{filter:none;opacity:1}
+.dbadge>div{flex:1;min-width:0}
+.dbadge .bt{font-weight:700}
+.dbadge .bp{height:7px;border-radius:999px;background:var(--surface2);margin:6px 0 2px;overflow:hidden}
+.dbadge .bp i{display:block;height:100%;background:var(--brand-y);border-radius:inherit}
+.dhist{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px dashed var(--line)}
+.dhist:last-child{border-bottom:0}
+.dplayers{display:grid;gap:8px;margin-bottom:10px}
+.drow{display:flex;gap:8px;align-items:center}
+.drow input{flex:1;min-height:44px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
+.dbuf{display:flex;gap:8px;align-items:center;margin:8px 0 12px}
+.dslot{width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:1.25rem;color:var(--muted)}
+.dslot.on{border:2px solid var(--brand-k);color:#111}
+.dtot{margin-left:auto;font-size:2rem}
+.dpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dkey{min-height:52px;font-size:1.15rem;font-family:var(--fh);font-weight:700;border-radius:16px}
+.dkey.v10,.dslot.v10,.dslot.v9,.dkey.v9{background:#ffdd0e;color:#111}
+.dkey.v8,.dkey.v7,.dslot.v8,.dslot.v7{background:#e8473f;color:#fff}
+.dkey.v6,.dkey.v5,.dslot.v6,.dslot.v5{background:#38a6e0;color:#fff}
+.dkey.v4,.dkey.v3,.dslot.v4,.dslot.v3{background:#1c1c1c;color:#fff}
+.dkey.v2,.dkey.v1,.dslot.v2,.dslot.v1{background:#f4f4f1;color:#111;border:1.5px solid #ccc}
+.dkey.v0,.dslot.v0{background:var(--surface2);color:var(--ink)}
+.dok{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-top:12px}
+.dboard tr.on th,.dboard tr.on td{background:var(--y-soft)}
+.dboard td{text-align:center}

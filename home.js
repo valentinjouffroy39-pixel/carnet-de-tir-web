@@ -9,6 +9,7 @@
     reglages: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
     fleches: '<path d="M3 21 20 4"/><path d="M14 4h6v6"/><path d="M3 21l1.5-5.5M3 21l5.5-1.5"/>',
     regles: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/>',
+    defis: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
     messages: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'
   };
   const icon = k => CT.svgFromString('<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[k] + '</svg>');
@@ -56,6 +57,7 @@
     const grid = h('div', { class: 'hgrid' },
       tile('plus', 'Nouvelle séance', 'Photo du blason, points comptés', () => { go('seances'); CT.sessionsUI.goList(); setTimeout(() => CT.sessionsUI.newSession(), 50); }, 'main'),
       tile('seances', 'Mes séances', list.length ? list.length + (list.length > 1 ? ' séances' : ' séance') : 'Historique et progrès', () => { go('seances'); CT.sessionsUI.goList(); }),
+      tile('defis', 'Défis', (() => { const b = CT.defisUI ? CT.defisUI.badgeCount() : null; return b ? 'Jeux, records · ' + b[0] + '/' + b[1] + ' badges' : 'Jeux et records'; })(), () => go('defis')),
       tile('chrono', 'Chrono', 'Feux et sifflets de concours', () => go('chrono')),
       tile('reglages', 'Réglages', 'Arc à poulies, classique, nu', () => go('reglages')),
       tile('fleches', 'Flèches', 'Choisir et monter', () => go('fleches')),
