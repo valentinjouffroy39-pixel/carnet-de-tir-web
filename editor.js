@@ -35,11 +35,19 @@
     document.body.style.overflow = 'hidden';
     el.root.hidden = false;
     resize();
+    // Calage automatique à la première ouverture de la photo
+    let auto = false;
+    if (!p.calib.length && CT.autoCalib){
+      const r = CT.autoCalib(src, st.w, st.h, s.face);
+      if (r){ p.calib = r.calib; p.spotC = r.spotC; CT.recomputePhoto(p, s.face); pending = true; persistSoon(); auto = true; }
+    }
     const A = CT.affine(p.calib);
     st.mode = A && calDone(p) ? 'arr' : 'cal';
     if (A) fitTarget(); else fitFull();
     el.grid.setAttribute('aria-pressed', 'true');
     updateUI(); redraw();
+    if (auto) CT.toast('Cible calée automatiquement : vérifiez que les anneaux tombent juste (sinon « Recaler »), puis touchez vos flèches');
+    else if (!p.calib.length && CT.autoCalib) CT.toast('Cible non reconnue automatiquement : placez les repères à la main');
   }
   function close(){
     if (!st) return;
