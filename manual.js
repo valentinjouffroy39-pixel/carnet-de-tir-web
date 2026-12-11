@@ -218,6 +218,60 @@
         d: ['Tiller égal ou légèrement positif. Point d’encochage autour de 4 mm au-dessus de l’équerre pour commencer. Berger réglé finement. La raideur des flèches se choisit avec le test de la flèche nue (voir l’onglet Flèches).'] }
     ] },
 
+    { id: 'evolution', title: 'Évolution de l’archer', intro: 'Du premier tir au concours : les étapes, les plumes, le passage des flèches et le matériel qui suit.', items: [
+      { id: 'ev-etapes', t: 'Les étapes d’une progression', tags: ['progression', 'débutant', 'pass arc', 'concours', 'compétition'],
+        d: ['Il n’y a pas d’âge ni de calendrier imposé : chacun avance à son rythme, avec l’entraîneur du club.'],
+        steps: [
+          'Initiation avec le matériel du club : arc d’initiation à faible puissance, apprentissage de la sécurité et du geste.',
+          'Pass’Arc : évaluation de l’apprentissage, décernée par le club lors d’une évaluation spécifique.',
+          'Plumes de progression (surtout pour les U11 et U13, ouvertes aux débutants) : précision et régularité à 10 m.',
+          'Flèches de progression : la distance augmente de flèche en flèche, de 10 m jusqu’aux distances de concours.',
+          'Premiers concours, souvent en salle à 18 m, puis en extérieur : l’onglet Chrono vous prépare au rythme des volées.',
+          'Badges et écussons fédéraux, obtenus en compétition officielle selon les scores réalisés.'
+        ],
+        tip: 'Enregistrez vos séances de passage dans l’onglet Séances : le score et le nuage de points montrent si vous êtes prêt à tenter la flèche suivante.' },
+      { id: 'ev-plumes', t: 'Les plumes de progression', tags: ['plume', 'plumes', 'jeunes', 'U11', 'U13', 'poussins'],
+        d: ['Sur blason de 80 cm, en 3 volées de 6 flèches (18 flèches), avec un arc classique. À part la plume blanche, le score doit être réussi plusieurs fois.'],
+        table: [['Plume', 'Distance', 'Score', 'Nombre de fois'],
+          ['Blanche', '10 m', '100 pts', '1'], ['Noire', '10 m', '110 pts', '2'], ['Bleue', '10 m', '120 pts', '3'], ['Rouge', '10 m', '130 pts', '4'], ['Jaune', '10 m', '140 pts', '5']],
+        tableCap: 'Les moins de 10 ans peuvent valider les plumes blanche et noire à la distance de leur âge (7 m à 7 ans, par exemple). À partir de la plume bleue, tout se tire à 10 m. Un même score peut compter pour plusieurs plumes.' },
+      { id: 'ev-fleches', t: 'Le passage des flèches', tags: ['passage de flèche', 'flèche blanche', 'noire', 'bleue', 'rouge', 'jaune', 'bronze', 'argent', 'or', '280'],
+        d: ['Le passage se tire en 6 volées de 6 flèches (36 flèches, 360 points au maximum), sur les blasons officiels. Il est ouvert à tous, du débutant à l’archer confirmé.'],
+        table: [['Flèche', 'Arc classique', 'Arc à poulies'],
+          ['Blanche', '10 m · 80 cm · 280 pts', '10 m · 80 cm · 280 pts'],
+          ['Noire', '15 m · 80 cm · 280 pts', '15 m · 80 cm · 280 pts'],
+          ['Bleue', '20 m · 80 cm · 280 pts', '20 m · 80 cm · 280 pts'],
+          ['Rouge', '25 m · 80 cm · 280 pts', '25 m · 80 cm · 280 pts'],
+          ['Jaune', '30 m · 80 cm · 280 pts', '30 m · 80 cm · 280 pts'],
+          ['Bronze', '40 m · 80 cm · 280 pts', '40 m · 80 cm · 310 pts'],
+          ['Argent', '60 m · 122 cm · 280 pts', '50 m · 80 cm · 310 pts'],
+          ['Or', '70 m · 122 cm · 280 pts', '50 m · 80 cm · 330 pts']],
+        tableCap: 'Barème des Règlements généraux de la FFTA (édition février 2023). Vérifiez avec votre club la version en vigueur et le barème appliqué à l’arc nu.',
+        by: {
+          recurve: 'Visez d’abord la régularité : 280 sur 36 flèches, c’est une moyenne d’environ 7,8 points par flèche. Quand vous groupez dans le rouge à une distance, essayez la suivante.',
+          poulies: 'Jusqu’à la flèche jaune, même barème que l’arc classique ; à partir de la bronze, les scores demandés sont plus élevés et les distances s’arrêtent à 50 m sur 80 cm.',
+          barebow: 'Le règlement ne détaille que l’arc classique et l’arc à poulies : demandez à votre club quel barème il applique. Pensez à préparer vos repères de visée (pointe de flèche, décalage des doigts) pour chaque distance.'
+        },
+        tip: 'Passez-la comme un concours : temps de tir de la volée respecté, une ou deux volées d’essai au maximum selon votre club, et un entraîneur qui contrôle le score.' },
+      { id: 'ev-materiel', t: 'Faire évoluer son matériel', tags: ['évolution', 'puissance', 'branches', 'flèches', 'spine', 'achat'],
+        d: ['Le matériel suit la technique, pas l’inverse. On change une chose à la fois, et on règle l’arc après chaque changement.'],
+        steps: [
+          'Puissance : montez par petits paliers, quand vous tenez l’ancrage sans trembler sur toute une séance. Avec des branches au standard ILF, on change seulement de branches.',
+          'Flèches : à chaque changement de puissance ou d’allonge, vérifiez la raideur (spine) avec le guide des flèches. Des flèches trop souples ou trop rigides ne se règlent pas.',
+          'Accessoires : viseur, stabilisation et berger de meilleure qualité viennent quand les groupes sont réguliers, pour gagner en précision fine.',
+          'Après chaque changement, reprenez l’ordre de réglage (chapitre « Ordre de réglage ») et refaites vos repères de visée.'
+        ],
+        by: {
+          recurve: 'Investissez d’abord dans une bonne poignée : elle vous suivra longtemps, alors que les branches changent avec la puissance.',
+          barebow: 'Même logique qu’en classique. Gardez longtemps la même puissance et les mêmes flèches : vos repères de visée en dépendent.',
+          poulies: 'La puissance se règle dans la plage des branches ; l’allonge se change par module de came. Faites contrôler le calage des cames après tout changement.'
+        },
+        warn: 'Monter trop vite en puissance est la première cause de douleurs d’épaule et de mauvaises habitudes techniques.' },
+      { id: 'ev-distinctions', t: 'Badges et écussons de compétition', tags: ['badges', 'écussons', 'distinctions', 'coq', 'compétition'],
+        d: ['Une fois en compétition officielle, la FFTA récompense les scores par des badges et des écussons : épreuve 1440 (badges « Coq »), tir extérieur aux distances internationales et nationales, tir à 18 m, ainsi que le tir en campagne, nature, 3D et Beursault.',
+          'Ils sont décernés par les clubs et les comités régionaux sur présentation des scores réalisés en compétition inscrite au calendrier. Les scores exacts sont dans les Règlements généraux de la FFTA.'] }
+    ] },
+
     { id: 'atelier', title: 'Fabriquer une corde', intro: 'Corde à boucle continue pour arc classique ou arc nu : la plus répandue en tir sur cible.', items: [
       { id: 'c-choix', t: 'Matière, nombre de brins et longueur', st: ['recurve', 'barebow'], tags: ['corde', 'brins', 'dacron', 'fast flight', '8125', 'flamande', 'boucle continue', 'AMO'],
         d: ['Deux façons de faire : la corde flamande (brins tressés, boucles intégrées) et la corde à boucle continue, faite d’un seul fil enroulé sur un gabarit. La boucle continue est plus simple, bien équilibrée et solide.',
