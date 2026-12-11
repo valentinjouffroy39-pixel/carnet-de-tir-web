@@ -130,6 +130,23 @@
           ${txt(90, 176, 'Groupe en bas à gauche', { fs: 11 })}${txt(274, 176, 'Broche : bas et gauche', { fs: 11 })}</svg>`;
       })() },
 
+    alignement: { cap: 'Arc vu de derrière, un œil fermé : la corde doit passer au milieu des cales des deux branches et dans l’axe de la poignée. À droite, la branche du haut est décalée : on la ramène avec le réglage latéral.',
+      svg: (() => {
+        const bow = (cx, off, ok) => {
+          const top = cx + off, limbAtCale = cx + off * (7 / 56);   // milieu de la branche haute au niveau de la cale
+          return `<rect x="${cx - 9}" y="70" width="18" height="70" rx="5" fill="var(--surface2)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M${cx - 6} 70L${top - 4} 14H${top + 4}L${cx + 6} 70Z" fill="var(--muted)" opacity=".55"/>
+            <path d="M${cx - 6} 140L${cx - 4} 196H${cx + 4}L${cx + 6} 140Z" fill="var(--muted)" opacity=".55"/>
+            <rect x="${limbAtCale - 13}" y="60" width="26" height="7" rx="2" fill="#fff" stroke="var(--ink)"/><path d="M${limbAtCale} 58V69" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="${cx - 13}" y="143" width="26" height="7" rx="2" fill="#fff" stroke="var(--ink)"/><path d="M${cx} 141V152" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M${cx} 196L${top} 14" stroke="var(--accent)" stroke-width="1.8"/>
+            ${txt(cx, 222, ok ? 'Bien aligné' : 'Branche haute décalée', { fs: 11, w: 700, c: ok ? 'var(--ok)' : 'var(--accent)' })}`;
+        };
+        return `<svg viewBox="0 0 360 232" role="img" aria-label="Alignement de la corde sur les cales des branches">${bow(95, 0, true)}${bow(265, 14, false)}
+          ${txt(130, 64, 'Cale', { a: 'start', fs: 11 })}${txt(122, 110, 'Poignée', { a: 'start', fs: 11, c: 'var(--muted)', w: 500 })}
+          ${txt(80, 30, 'Corde', { a: 'end', fs: 11, c: 'var(--accent)' })}</svg>`;
+      })() },
+
     corde: { cap: 'Corde à boucle continue : boucles pontées aux deux bouts, pontage central à l’endroit de la prise de corde, et repères d’encochage posés en dernier.',
       svg: `<svg viewBox="0 0 360 170" role="img" aria-label="Schéma d’une corde à boucle continue">
         <path d="M44 70H316" stroke="var(--accent)" stroke-width="2.2"/>

@@ -105,6 +105,36 @@
           barebow: 'Tiller égal ou légèrement positif.',
           poulies: 'Branches équilibrées : haut = bas, à 0–1 mm près.'
         }, tip: 'Tournez les deux vis de la même quantité pour changer la puissance sans toucher au tiller ; tournez-les différemment pour changer le tiller.' },
+      { id: 'vis-puissance', t: 'Puissance : les vis de branches', st: ['recurve', 'barebow'], tags: ['vis de puissance', 'sabot', 'verrouillage', 'livres', 'peson'],
+        d: ['Sur une poignée ILF, chaque branche s’appuie sur une vis de réglage de puissance, bloquée par une vis de verrouillage à l’arrière de la poignée. Visser augmente la puissance, dévisser la diminue.'],
+        steps: [
+          'Débandez l’arc (sauf si la notice de la poignée autorise le réglage arc bandé).',
+          'Maintenez la vis de réglage avec la clé et desserrez la vis de verrouillage.',
+          'Tournez la vis de réglage du haut et celle du bas exactement de la même quantité (par exemple un demi-tour chacune), pour ne pas changer le tiller. Notez le nombre de tours.',
+          'Resserrez les vis de verrouillage en maintenant les vis de réglage.',
+          'Rebandez, contrôlez la puissance au peson à votre allonge, puis vérifiez le tiller et l’alignement des branches.'
+        ],
+        warn: 'Ne dévissez jamais la vis de réglage au-delà du bord extérieur du sabot (le logement de la branche) : la branche pourrait être éjectée.',
+        tip: 'Contrôlez toujours le résultat au peson et à l’équerre plutôt qu’en comptant seulement les tours de vis.' },
+      { id: 'alignement', t: 'Alignement des branches et de la poignée', st: ['recurve', 'barebow', 'poulies'], fig: 'alignement', tags: ['alignement', 'cales Beiter', 'centrage', 'vrillage', 'torsion', 'axe'],
+        d: ['Les deux branches doivent être alignées avec la corde, et la corde doit passer au milieu des branches et au milieu de la poignée, dans l’axe du stabilisateur central (si son pas de vis est droit). Un arc mal aligné pousse la flèche de travers et use les branches plus vite.',
+          'Le système de réglage latéral change d’une marque à l’autre : suivez la notice de votre poignée et, au besoin, faites-vous aider par un entraîneur.'],
+        steps: [
+          'Matériel : la clé fournie avec la poignée, et des cales d’alignement (cales Beiter) ou des repères de ruban adhésif au milieu de chaque branche.',
+          'Bandez l’arc, posez-le droit sur un support (sans l’appuyer sur une branche, qui pourrait se tordre) et placez une cale sur chaque branche, près de la poignée.',
+          'Placez-vous derrière l’arc, un œil fermé, et alignez la corde avec le milieu de la branche du bas : regardez où elle passe sur la cale de la branche du haut.',
+          'Corde à gauche du milieu : desserrez les vis de verrouillage latérales, vissez la vis de réglage de gauche et dévissez celle de droite de la même quantité, pour déplacer la branche vers la droite. Corde à droite : l’inverse. Resserrez les verrous.',
+          'Faites de même pour l’autre branche, puis vérifiez que la corde passe aussi dans l’axe de la poignée et du stabilisateur central.',
+          'Contrôlez les extrémités : avec des cales de pointe de branche, la corde doit rester au centre de la gorge des deux poupées. Si une pointe est décalée alors que la base est bien alignée, la branche est vrillée.',
+          'Une fois l’arc aligné, refaites le centrage du berger et du viseur : ils dépendent de la position de la corde.'
+        ],
+        by: {
+          recurve: 'Alignez la corde sur l’axe du stabilisateur central, puis vérifiez que la flèche se trouve dans le plan de la corde (réglage du berger).',
+          barebow: 'Sans stabilisateur central, alignez la corde sur le vrai milieu de la poignée : marquez-le avec un ruban adhésif, sans vous fier aux vis ou aux trous d’origine, qui ne sont pas toujours parfaitement centrés.',
+          poulies: 'La corde doit tomber au milieu des deux cames, qui doivent rester parallèles à la corde au repos. Le réglage passe par les entretoises des axes ou le réglage des câbles : arc sous presse, en atelier.'
+        },
+        tip: 'Tracez des repères effaçables sur les branches pour retrouver vos réglages. Si un réglage latéral arrive en butée sans que la corde soit centrée, la poignée ou une branche est peut-être faussée : faites-la contrôler.',
+        warn: 'Une branche vrillée ne se règle pas : n’essayez pas de compenser par l’alignement, faites-la vérifier par votre archerie.' },
       { id: 'encochage', t: 'Point d’encochage', st: ['recurve', 'barebow', 'poulies'], fig: 'encochage', tags: ['repère', 'équerre', 'encoche'],
         d: ['Repère (ou butée) sur la corde où l’encoche de la flèche vient se poser. Sa hauteur par rapport à l’équerre (la perpendiculaire à la corde passant par le berger) règle la trajectoire verticale de la flèche.'],
         by: {
@@ -301,11 +331,11 @@
 
     { id: 'ordre', title: 'Ordre de réglage', intro: 'Un fil rouge pour ne pas tout toucher en même temps.', items: [
       { id: 'ordre-recurve', t: 'Classique : de la hauteur de corde au viseur', st: ['recurve'], tags: ['ordre', 'montage'],
-        steps: ['Contrôle du matériel : vis, branches, corde.', 'Hauteur de corde.', 'Tiller.', 'Point d’encochage et position du berger.', 'Hauteur du repose-flèche et tension du berger.', 'Clicker.', 'Viseur.', 'Stabilisation.', 'Test de la flèche nue pour affiner la raideur.'] },
+        steps: ['Contrôle du matériel : vis, branches, corde.', 'Hauteur de corde.', 'Tiller.', 'Puissance (vis de branches).', 'Alignement des branches et de la poignée.', 'Point d’encochage et position du berger.', 'Hauteur du repose-flèche et tension du berger.', 'Clicker.', 'Viseur.', 'Stabilisation.', 'Test de la flèche nue pour affiner la raideur.'] },
       { id: 'ordre-poulies', t: 'Poulies : de l’allonge au test papier', st: ['poulies'], tags: ['ordre', 'montage'],
         steps: ['Allonge et modules.', 'Calage des cames (par un professionnel).', 'Boucle de décoche.', 'Hauteur et centrage du repose-flèche.', 'Œilleton et lunette.', 'Test papier.', 'Test de la flèche nue.'] },
       { id: 'ordre-nu', t: 'Arc nu : de la hauteur de corde à la flèche nue', st: ['barebow'], tags: ['ordre', 'montage'],
-        steps: ['Contrôle du matériel.', 'Hauteur de corde.', 'Tiller (égal ou légèrement positif).', 'Point d’encochage.', 'Position du berger et hauteur du repose-flèche.', 'Tension du berger.', 'Test de la flèche nue.'] }
+        steps: ['Contrôle du matériel.', 'Hauteur de corde.', 'Tiller (égal ou légèrement positif).', 'Puissance (vis de branches).', 'Alignement des branches et de la poignée.', 'Point d’encochage.', 'Position du berger et hauteur du repose-flèche.', 'Tension du berger.', 'Test de la flèche nue.'] }
     ] },
 
     { id: 'securite', title: 'Entretien et sécurité', intro: 'À lire avant de tirer le premier jour.', items: [
