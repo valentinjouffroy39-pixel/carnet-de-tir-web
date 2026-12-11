@@ -24,16 +24,18 @@
       const o = {};
       if (isFinite(q.x) && isFinite(q.y)){ o.x = +q.x; o.y = +q.y; }
       if (q.miss) o.miss = 1;
-      if (q.ov === 'X' || (isFinite(q.ov) && q.ov >= 0 && q.ov <= 10)) o.ov = q.ov === 'X' ? 'X' : +q.ov;
+      if (q.ov === 'X' || q.ov === 'XX' || (isFinite(q.ov) && q.ov >= 0 && q.ov <= 10)) o.ov = (q.ov === 'X' || q.ov === 'XX') ? q.ov : +q.ov;
       return o;
     }).filter(q => q.x != null || q.miss);
     const shots = (Array.isArray(p.shots) ? p.shots : []).filter(q => q && isFinite(q.s)).map(q => {
-      const o = { s: +q.s, x: q.x ? 1 : 0, m: q.m ? 1 : 0 };
+      const o = { s: +q.s, x: q.x === 2 ? 2 : q.x ? 1 : 0, m: q.m ? 1 : 0 };
+      if (q.k === 1 || q.k === 2 || q.k === 0) o.k = q.k;
       if (isFinite(q.u) && isFinite(q.v)){ o.u = +q.u; o.v = +q.v; }
       return o;
     });
     return {
       id: String(p.id || CT.uid()), label: String(p.label || ''), calib, points, shots,
+      spotC: calib.length && Array.isArray(p.spotC) ? p.spotC.filter(c => c && isFinite(c.x) && isFinite(c.y)).slice(0, 2).map(c => ({ x: +c.x, y: +c.y })) : [],
       imgW: fin(p.imgW, 0), imgH: fin(p.imgH, 0), assetId: p.assetId ? String(p.assetId) : undefined, addedAt: fin(p.addedAt, 0)
     };
   }
@@ -43,7 +45,8 @@
     const face = {
       preset: String(f.preset || 'cus'), zones: [10, 6, 5].includes(+f.zones) ? +f.zones : 10,
       diamCm: fin(+f.diamCm, 40) > 0 ? +f.diamCm : 40, compound: !!f.compound,
-      arrowMm: fin(+f.arrowMm, 5.5) >= 0 ? +f.arrowMm : 5.5
+      arrowMm: fin(+f.arrowMm, 5.5) >= 0 ? +f.arrowMm : 5.5,
+      spots: +f.spots === 3 || (f.spots == null && CT.presetById(String(f.preset)).spots === 3 && String(f.preset) === CT.presetById(String(f.preset)).id) ? 3 : 1
     };
     const sess = {
       id: String(o.id).replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 60) || CT.uid(),

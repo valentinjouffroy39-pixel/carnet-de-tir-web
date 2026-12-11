@@ -99,6 +99,7 @@
   /* ---------- Détail ---------- */
   function pillsFor(s){
     const f = s.face, ps = [CT.fmtDate(s.date), CT.faceLabel(f)];
+    if (CT.faceSpots(f) === 3) ps.push('3 spots superposés dans le nuage');
     if (f.zones !== 10) ps.push('zones 10 à ' + (11 - f.zones));
     if (f.compound) ps.push('poulies salle : 10 intérieur');
     ps.push('flèche ' + CT.num(f.arrowMm, 1) + ' mm');
@@ -267,7 +268,7 @@
       h('div', { class: 'row2' },
         h('div', { class: 'field' }, h('label', { text: 'Diamètre compté (cm)' }), diam),
         h('div', { class: 'field' }, h('label', { text: 'Zones' }), zones)),
-      h('p', { class: 'muted small', style: { marginTop: '-4px' }, text: 'Diamètre = celui de la dernière zone comptée (par ex. 20 cm pour un spot de trispot).' }),
+      h('p', { class: 'muted small', style: { marginTop: '-4px' }, text: 'Diamètre = celui de la dernière zone comptée (20 cm pour un spot de trispot 40 cm, 30 cm pour un trispot 60 cm). Trispots : sur la photo, vous calez un spot puis vous touchez le centre des deux autres.' }),
       h('label', { class: 'check' }, comp, h('span', null, h('b', { text: 'Arc à poulies en salle' }), h('br'), h('span', { class: 'muted small', text: 'Seul le 10+ (petit cercle intérieur) vaut 10 ; le reste du 10 compte 9. À cocher pour un blason 40 cm ou un trispot en tir à poulies.' }))),
       h('div', { class: 'field' }, h('label', { text: 'Diamètre du tube des flèches (mm)' }), arrow,
         h('span', { class: 'hint', text: 'Une flèche qui touche une ligne compte la valeur la plus haute : l’appli en tient compte. Ex. : 5,5 mm.' })));
@@ -276,7 +277,7 @@
       buttons: [
         { label: 'Annuler', kind: 'ghost', value: false },
         { label: existing ? 'Enregistrer' : 'Créer', onClick: () => {
-          const face = { preset: pre.value, zones: +zones.value, diamCm: Math.max(5, +diam.value || 40), compound: comp.checked, arrowMm: Math.min(12, Math.max(0, +arrow.value || 0)) };
+          const face = { preset: pre.value, zones: +zones.value, diamCm: Math.max(5, +diam.value || 40), compound: comp.checked, arrowMm: Math.min(12, Math.max(0, +arrow.value || 0)), spots: CT.presetById(pre.value).spots === 3 && pre.value !== 'cus' ? 3 : 1 };
           const nm = name.value.trim() || 'Séance du ' + CT.fmtDate(dt.value || CT.todayISO()), d = dt.value || CT.todayISO();
           if (existing){
             const cur = S.get(existing.id); if (!cur) return;

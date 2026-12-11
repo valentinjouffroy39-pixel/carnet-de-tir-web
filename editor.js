@@ -36,7 +36,7 @@
     el.root.hidden = false;
     resize();
     const A = CT.affine(p.calib);
-    st.mode = A ? 'arr' : 'cal';
+    st.mode = A && calDone(p) ? 'arr' : 'cal';
     if (A) fitTarget(); else fitFull();
     el.grid.setAttribute('aria-pressed', 'true');
     updateUI(); redraw();
@@ -78,8 +78,10 @@
   }
   function fitFull(){ fitBox(0, 0, st.w, st.h, 0.04); st.fitMode = 'full'; }
   function fitTarget(){
-    const c = ph().calib;
-    if (c.length < 4) return fitFull();
+    const c0 = ph().calib;
+    if (c0.length < 4) return fitFull();
+    const A = CT.affine(c0), r = A ? Math.max(Math.hypot(A.ax, A.ay), Math.hypot(A.bx, A.by)) : 0;
+    const c = c0.concat((ph().spotC || []).flatMap(q => [{ x: q.x - r, y: q.y - r }, { x: q.x + r, y: q.y + r }]));
     const xs = c.map(q => q.x), ys = c.map(q => q.y);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     const half = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / 2 * 1.18;
@@ -116,16 +118,19 @@
     c.setTransform(k * V.s, 0, 0, k * V.s, k * V.tx, k * V.ty);
     c.drawImage(st.img, 0, 0, st.w, st.h);
     c.setTransform(k, 0, 0, k, 0, 0);
-    const A = CT.affine(p.calib), n = s.face.zones;
+    const A = CT.photoAffine(p), n = s.face.zones;
     if (A && st.showRings){
       c.lineJoin = 'round';
-      for (let i = 1; i <= n; i++){
-        ringsPath(c, A, V, i / n);
-        c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = i === n ? 4.2 : 3; c.stroke();
-        c.strokeStyle = i === n ? 'rgba(255,214,64,.98)' : 'rgba(255,255,255,.82)'; c.lineWidth = i === n ? 2 : 1.1; c.stroke();
-      }
-      ringsPath(c, A, V, 0.5 / n);
-      c.setLineDash([4, 4]); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.1; c.stroke(); c.setLineDash([]);
+      A.centers.forEach(cc => {
+        const Ai = Object.assign({}, A, cc);
+        for (let i = 1; i <= n; i++){
+          ringsPath(c, Ai, V, i / n);
+          c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = i === n ? 4.2 : 3; c.stroke();
+          c.strokeStyle = i === n ? 'rgba(255,214,64,.98)' : 'rgba(255,255,255,.82)'; c.lineWidth = i === n ? 2 : 1.1; c.stroke();
+        }
+        ringsPath(c, Ai, V, 0.5 / n);
+        c.setLineDash([4, 4]); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.1; c.stroke(); c.setLineDash([]);
+      });
     }
     if (loupe){
       const cx = W / 2, cy = H / 2;
@@ -146,6 +151,14 @@
         c.fillStyle = '#000'; c.font = '700 11px Barlow, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(LET[role ? role.indexOf(i) : i], o.x, o.y + 0.5);
       }
+    });
+    // centres des autres spots (trispot, Vegas)
+    (p.spotC || []).forEach((q, i) => {
+      const o = toScr(q.x, q.y, V);
+      c.beginPath(); c.arc(o.x, o.y, small ? 7 : 11, 0, 7);
+      c.fillStyle = small ? 'rgba(0,177,235,.5)' : 'rgba(0,177,235,.9)'; c.fill();
+      c.lineWidth = 2; c.strokeStyle = '#000'; c.stroke(); c.lineWidth = 1.2; c.strokeStyle = '#fff'; c.stroke();
+      if (!small){ c.fillStyle = '#000'; c.font = '700 11px Barlow, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 2), o.x, o.y + 0.5); }
     });
     // flèches
     p.points.forEach((q, i) => {
@@ -195,7 +208,9 @@
   }
 
   /* ---------- Données ---------- */
-  function snapshot(){ const p = ph(); return JSON.stringify({ c: p.calib, p: p.points }); }
+  function snapshot(){ const p = ph(); return JSON.stringify({ c: p.calib, p: p.points, k: p.spotC || [] }); }
+  const needSpots = () => CT.faceSpots(sess().face) - 1;
+  function calDone(p){ p = p || ph(); return p.calib.length === 4 && !!CT.affine(p.calib) && (p.spotC || []).length >= CT.faceSpots(sess() ? sess().face : null) - 1; }
   function pushUndo(){ st.undo.push(snapshot()); if (st.undo.length > 60) st.undo.shift(); }
   function commit(){
     const p = ph(); CT.recomputePhoto(p, sess().face);
@@ -204,8 +219,8 @@
   function undo(){
     if (!st.undo.length) return;
     const o = JSON.parse(st.undo.pop()), p = ph();
-    p.calib = o.c; p.points = o.p; st.sel = null;
-    if (p.calib.length < 4) st.mode = 'cal';
+    p.calib = o.c; p.points = o.p; p.spotC = o.k || []; st.sel = null;
+    if (!calDone(p)) st.mode = 'cal';
     commit();
   }
 
@@ -217,14 +232,16 @@
   }
   function updateUI(){
     const p = ph(), s = sess(); if (!p) return;
-    const A = CT.affine(p.calib), calOk = p.calib.length === 4 && A;
+    const A = CT.photoAffine(p), calOk = calDone(p) && A;
     const sh = p.shots || [], tot = sh.reduce((a, x) => a + x.s, 0);
     el.title.textContent = (p.label || 'Photo') + ' · ' + sh.length + ' fl. · ' + tot + ' pts';
     el.cal.setAttribute('aria-selected', st.mode === 'cal'); el.arr.setAttribute('aria-selected', st.mode === 'arr');
     el.arr.style.opacity = calOk ? 1 : .5;
     if (st.mode === 'cal'){
+      const nS = needSpots(), tot = 4 + nS, done = p.calib.length + (p.calib.length === 4 ? (p.spotC || []).length : 0);
       el.hint.textContent = p.calib.length < 4
-        ? 'Repère ' + (p.calib.length + 1) + '/4 : bord extérieur de la cible (haut, droite, bas, gauche, dans l’ordre voulu)'
+        ? 'Repère ' + (p.calib.length + 1) + '/' + tot + ' : bord extérieur ' + (nS ? 'd’un spot' : 'de la cible') + ' (haut, droite, bas, gauche, dans l’ordre voulu)'
+        : done < tot ? 'Repère ' + (done + 1) + '/' + tot + ' : centre ' + (done === 4 ? 'd’un autre spot' : 'du dernier spot')
         : 'Glissez les repères pour affiner, puis étape 2';
     } else el.hint.textContent = 'Touchez chaque flèche · pincez pour zoomer';
     CT.clear(el.chips);
@@ -282,8 +299,13 @@
       const o = toScr(q.x, q.y, V), d = Math.hypot(o.x - p.x, o.y - p.y);
       if (d < (st.mode === 'cal' ? 26 : 16) && d < bd){ bd = d; best = { kind: 'cal', i }; }
     });
+    if (st.mode === 'cal') (ph0.spotC || []).forEach((q, i) => {   // au centre d'un spot : en étape 2, on pointe une flèche
+      const o = toScr(q.x, q.y, V), d = Math.hypot(o.x - p.x, o.y - p.y);
+      if (d < 26 && d < bd){ bd = d; best = { kind: 'spot', i }; }
+    });
     return best;
   }
+  const hitObj = hit => hit.kind === 'pt' ? ph().points[hit.i] : hit.kind === 'spot' ? ph().spotC[hit.i] : ph().calib[hit.i];
   el.cv.addEventListener('pointerdown', e => {
     if (!st) return;
     try { el.cv.setPointerCapture(e.pointerId); } catch (x) {}
@@ -296,7 +318,7 @@
     if (ptrs.size > 2) return;
     const hit = hitTest(p);
     if (hit){
-      const q = hit.kind === 'pt' ? ph().points[hit.i] : ph().calib[hit.i], ip = toImg(p);
+      const q = hitObj(hit), ip = toImg(p);
       pushUndo();
       gest = { type: 'drag', hit, off: { x: q.x - ip.x, y: q.y - ip.y }, moved: false, sx: p.x, sy: p.y };
       if (hit.kind === 'pt'){ st.sel = hit.i; updateUI(); }
@@ -316,7 +338,7 @@
     }
     if (gest.type === 'drag'){
       if (Math.hypot(p.x - gest.sx, p.y - gest.sy) > 3) gest.moved = true;
-      const ip = toImg(p), q = gest.hit.kind === 'pt' ? ph().points[gest.hit.i] : ph().calib[gest.hit.i];
+      const ip = toImg(p), q = hitObj(gest.hit);
       q.x = Math.min(st.w, Math.max(0, ip.x + gest.off.x)); q.y = Math.min(st.h, Math.max(0, ip.y + gest.off.y));
       if (gest.hit.kind === 'pt' && q.miss) delete q.miss;
       CT.recomputePhoto(ph(), sess().face);
@@ -351,12 +373,19 @@
   function handleTap(p){
     const ip = toImg(p), pt = ph();
     if (ip.x < 0 || ip.y < 0 || ip.x > st.w || ip.y > st.h) return;
+    const ready = () => { st.mode = 'arr'; fitTarget(); CT.toast((needSpots() ? 'Trispot calé' : 'Cible calée') + ' — touchez maintenant chaque flèche'); };
     if (pt.calib.length < 4){
       pushUndo(); pt.calib.push({ x: ip.x, y: ip.y });
       if (pt.calib.length === 4){
         if (!CT.affine(pt.calib)){ CT.toast('Les 4 repères sont alignés : recalez la cible'); }
-        else { st.mode = 'arr'; fitTarget(); CT.toast('Cible calée — touchez maintenant chaque flèche'); }
+        else if (needSpots()){ fitFull(); CT.toast('Spot calé — touchez le centre des deux autres spots'); }
+        else ready();
       }
+      commit(); return;
+    }
+    if (!calDone(pt) && CT.affine(pt.calib)){
+      pushUndo(); (pt.spotC = pt.spotC || []).push({ x: ip.x, y: ip.y });
+      if (calDone(pt)) ready();
       commit(); return;
     }
     if (st.mode === 'arr'){
@@ -371,17 +400,17 @@
   el.grid.onclick = () => { st.showRings = !st.showRings; el.grid.setAttribute('aria-pressed', st.showRings); redraw(); };
   el.zin.onclick = () => zoomAt(1.5, st.W / 2, st.H / 2);
   el.zout.onclick = () => zoomAt(1 / 1.5, st.W / 2, st.H / 2);
-  el.fit.onclick = () => { if (st.fitMode === 'full' && ph().calib.length === 4) fitTarget(); else fitFull(); redraw(); };
+  el.fit.onclick = () => { if (st.fitMode === 'full' && calDone()) fitTarget(); else fitFull(); redraw(); };
   el.cal.onclick = () => { st.mode = 'cal'; updateUI(); redraw(); };
   el.arr.onclick = () => {
     const p = ph();
-    if (p.calib.length < 4 || !CT.affine(p.calib)){ CT.toast('Placez d’abord les 4 repères de la cible'); return; }
+    if (!calDone(p)){ CT.toast(p.calib.length < 4 || !CT.affine(p.calib) ? 'Placez d’abord les 4 repères de la cible' : 'Touchez d’abord le centre des autres spots'); return; }
     st.mode = 'arr'; if (st.fitMode === 'full') fitTarget(); updateUI(); redraw();
   };
   el.miss.onclick = () => { pushUndo(); ph().points.push({ miss: 1 }); st.sel = ph().points.length - 1; commit(); };
   el.recal.onclick = async () => {
-    if (!(await CT.confirm('Recaler la cible ?', 'Les 4 repères seront effacés. Vos flèches restent en place et seront recomptées après le nouveau calage.', 'Recaler'))) return;
-    pushUndo(); ph().calib = []; st.mode = 'cal'; st.sel = null; fitFull(); commit();
+    if (!(await CT.confirm('Recaler la cible ?', 'Les repères seront effacés. Vos flèches restent en place et seront recomptées après le nouveau calage.', 'Recaler'))) return;
+    pushUndo(); ph().calib = []; ph().spotC = []; st.mode = 'cal'; st.sel = null; fitFull(); commit();
   };
   window.addEventListener('resize', () => { if (st){ resize(); redraw(); } });
   if (window.ResizeObserver) new ResizeObserver(() => { if (st){ resize(); redraw(); } }).observe(el.stage);

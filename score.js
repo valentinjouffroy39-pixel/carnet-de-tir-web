@@ -10,11 +10,15 @@
     { id: '80',  label: 'Blason 80 cm (10 zones)',               diamCm: 80,  zones: 10 },
     { id: '122', label: 'Blason 122 cm (10 zones)',              diamCm: 122, zones: 10 },
     { id: '80r', label: 'Blason 80 cm réduit (zones 10 à 5)',    diamCm: 48,  zones: 6 },
-    { id: 'tri', label: 'Trispot vertical (zones 10 à 6)',       diamCm: 20,  zones: 5 },
+    { id: 'tri',     label: 'Trispot vertical 40 cm (3 spots, 10 à 6)',            diamCm: 20, zones: 5, spots: 3, layout: 'vert' },
+    { id: 'vegas',   label: 'Trispot triangulaire « Vegas » 40 cm (3 spots, 10 à 6)', diamCm: 20, zones: 5, spots: 3, layout: 'tri' },
+    { id: 'tri60',   label: 'Trispot vertical 60 cm (3 spots, 10 à 6)',            diamCm: 30, zones: 5, spots: 3, layout: 'vert' },
+    { id: 'vegas60', label: 'Trispot triangulaire 60 cm (3 spots, 10 à 6)',        diamCm: 30, zones: 5, spots: 3, layout: 'tri' },
     { id: 'cus', label: 'Personnalisé',                          diamCm: 40,  zones: 10 }
   ];
   CT.presetById = id => CT.PRESETS.find(p => p.id === id) || CT.PRESETS[0];
-  CT.defaultFace = () => ({ preset: '40', zones: 10, diamCm: 40, compound: false, arrowMm: 5.5 });
+  CT.defaultFace = () => ({ preset: '40', zones: 10, diamCm: 40, compound: false, arrowMm: 5.5, spots: 1 });
+  CT.faceSpots = f => (f && f.spots === 3) ? 3 : 1;
   CT.faceLabel = function(f){
     const p = CT.presetById(f.preset);
     const base = f.preset === 'cus' ? 'Blason perso ' + CT.num(f.diamCm, f.diamCm % 1 ? 1 : 0) + ' cm' : p.label.replace(/ \(.*\)$/, '').replace(' — salle', '');
@@ -53,6 +57,12 @@
     if (!isFinite(A.det) || Math.abs(A.det) < 1e-3 * Math.max(scale, 1)) return null;
     return A;
   };
+  /* Calage d'une photo : 4 repères sur un spot + centres des autres spots (trispot, Vegas) */
+  CT.photoAffine = function(photo){
+    const A = CT.affine(photo && photo.calib); if (!A) return null;
+    A.centers = [{ cx: A.cx, cy: A.cy }].concat(((photo.spotC) || []).map(q => ({ cx: q.x, cy: q.y })));
+    return A;
+  };
   CT.toUV = (A, x, y) => {
     const dx = x - A.cx, dy = y - A.cy;
     return { u: (dx * A.by - A.bx * dy) / A.det, v: (A.ax * dy - A.ay * dx) / A.det };
@@ -79,7 +89,12 @@
   CT.evalPoint = function(p, A, face){
     if (p.miss && p.x == null) return { s: 0, x: 0, m: 1 };
     if (!A) return null;
-    const { u, v } = CT.toUV(A, p.x, p.y);
+    // Plusieurs spots : la flèche compte dans le spot le plus proche
+    let u, v, k = 0;
+    (A.centers || [{ cx: A.cx, cy: A.cy }]).forEach((c, i) => {
+      const r = CT.toUV(Object.assign({}, A, c), p.x, p.y);
+      if (u == null || Math.hypot(r.u, r.v) < Math.hypot(u, v)){ u = r.u; v = r.v; k = i; }
+    });
     const sc = CT.scoreFromRadius(Math.hypot(u, v), face, CT.arrowNorm(face));
     let s = sc.val, x = sc.isXX ? 2 : sc.isX ? 1 : 0, m = sc.miss ? 1 : 0;
     if (p.ov != null){
@@ -87,10 +102,12 @@
       else if (p.ov === 'X'){ s = 10; x = 1; m = 0; }
       else { s = +p.ov; x = 0; m = s === 0 ? 1 : 0; }
     }
-    return { u: +u.toFixed(4), v: +v.toFixed(4), s, x, m };
+    const out = { u: +u.toFixed(4), v: +v.toFixed(4), s, x, m };
+    if (A.centers && A.centers.length > 1) out.k = k;
+    return out;
   };
   CT.recomputePhoto = function(photo, face){
-    const A = CT.affine(photo.calib);
+    const A = CT.photoAffine(photo);
     const shots = [];
     (photo.points || []).forEach(p => { const e = CT.evalPoint(p, A, face); if (e) shots.push(e); });
     photo.shots = shots;
@@ -250,11 +267,11 @@
   /* ---------- Export CSV ---------- */
   CT.csvForSessions = function(list){
     const esc = v => { v = v == null ? '' : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const rows = [['seance', 'date', 'photo', 'fleche', 'points', 'niveau', 'x_cm', 'y_cm']];
+    const rows = [['seance', 'date', 'photo', 'fleche', 'points', 'niveau', 'spot', 'x_cm', 'y_cm']];
     list.forEach(se => {
       const R = se.face.diamCm / 2;
       (se.photos || []).forEach((ph, pi) => (ph.shots || []).forEach((sh, i) => rows.push([
-        se.name, se.date, ph.label || ('Photo ' + (pi + 1)), i + 1, sh.s, sh.x === 2 ? '10++' : sh.x ? '10+' : '',
+        se.name, se.date, ph.label || ('Photo ' + (pi + 1)), i + 1, sh.s, sh.x === 2 ? '10++' : sh.x ? '10+' : '', sh.k != null ? sh.k + 1 : '',
         sh.u != null ? (sh.u * R).toFixed(2).replace('.', ',') : '', sh.v != null ? (-sh.v * R).toFixed(2).replace('.', ',') : ''
       ])));
     });
