@@ -10,8 +10,40 @@
     g300: { t: 'Le 300', icon: '🎯', st: '10 volées de 3 flèches, total sur 300.', how: 'Faites le meilleur total possible. Votre record personnel est gardé sur ce téléphone.', ends: 10, per: 3, multi: true },
     g10:  { t: 'Chasse aux 10', icon: '🟡', st: '6 volées de 3 flèches : on ne compte que les 10.', how: 'Chaque 10 rapporte 1 point (10+ et 10++ compris). À égalité, le total des points départage.', ends: 6, per: 3, multi: true },
     ech:  { t: 'L’échelle', icon: '🪜', st: 'Un palier à franchir à chaque volée, 3 vies.', how: 'Départ à 21 points pour 3 flèches. Volée réussie : le palier monte d’un point. Volée ratée : une vie en moins. Le score est le dernier palier franchi.', per: 3, multi: true },
+    // Précision
+    couleur: { cat: 'prec', t: 'Une seule couleur', icon: '🎨', st: 'Pioupiou tire une couleur au sort à chaque volée.', how: 'À chaque volée, une couleur est imposée (jaune, rouge, bleu, noir ou blanc). Chaque flèche dans cette couleur rapporte 1 point. 6 volées de 3 flèches.', ends: 6, per: 3, multi: true,
+      draw: () => COLORS[Math.floor(Math.random() * COLORS.length)],
+      target: G => 'Couleur imposée : ' + G.draw.toUpperCase(),
+      volley: (p, vol, G) => vol.filter(a => col(a.s) === G.draw).length },
+    feu: { cat: 'prec', t: 'Le feu tricolore', icon: '🚦', st: 'Une flèche dans le jaune, une dans le rouge, une dans le bleu.', how: 'À chaque volée, visez une flèche dans le jaune, une dans le rouge et une dans le bleu. 1 point par couleur touchée, +2 si les trois y sont. 6 volées de 3 flèches.', ends: 6, per: 3, multi: true,
+      target: () => 'Jaune, rouge et bleu : une flèche dans chaque couleur',
+      volley: (p, vol) => { const c = new Set(vol.map(a => col(a.s)).filter(x => x === 'jaune' || x === 'rouge' || x === 'bleu')); return c.size + (c.size === 3 ? 2 : 0); } },
+    mystere: { cat: 'prec', t: 'Le nombre mystère', icon: '🔢', st: 'Visez exactement la valeur annoncée.', how: 'À chaque volée, Pioupiou annonce une valeur entre 5 et 10. Flèche sur la valeur exacte : 3 points. Une zone à côté : 1 point. 6 volées de 3 flèches.', ends: 6, per: 3, multi: true,
+      draw: () => 5 + Math.floor(Math.random() * 6),
+      target: G => 'Valeur à viser : ' + G.draw,
+      volley: (p, vol, G) => vol.reduce((t, a) => t + (a.s === G.draw ? 3 : a.s && Math.abs(a.s - G.draw) === 1 ? 1 : 0), 0) },
+    // Spécial Noël
+    sapin: { cat: 'noel', t: 'Le sapin de Noël', icon: '🎄', st: 'Montez le sapin couleur par couleur jusqu’à l’étoile.', how: 'On grimpe le sapin de la base à l’étoile : blanc, noir, bleu, rouge, puis jaune (l’étoile). Chaque flèche dans la couleur de la branche suivante fait monter d’un étage. Une fois l’étoile atteinte, chaque flèche dans le jaune accroche une guirlande (+1). 5 volées de 3 flèches.', ends: 5, per: 3, multi: true,
+      target: (G, p) => (p.lvl || 0) < 5 ? 'Branche suivante : ' + TREE[p.lvl || 0].toUpperCase() : 'Étoile atteinte ! Jaune = guirlande',
+      volley: (p, vol) => {
+        const left = vol.map(a => col(a.s)); let pts = 0; p.lvl = p.lvl || 0;
+        let moved = true;
+        while (moved){ moved = false; if (p.lvl < 5){ const i = left.indexOf(TREE[p.lvl]); if (i >= 0){ left.splice(i, 1); p.lvl++; pts++; moved = true; } } }
+        if (p.lvl >= 5){ const y = left.filter(x => x === 'jaune').length; pts += y; }
+        return pts;
+      } },
+    hotte: { cat: 'noel', t: 'La hotte du Père Noël', icon: '🎁', st: 'Remplissez la hotte : plus c’est près du centre, plus le cadeau est gros.', how: 'Chaque flèche apporte un cadeau : 10++ = 5, 10+ = 4, 10 = 3, 9 = 2, 8 = 1. Le reste ne rentre pas dans la hotte. 6 volées de 3 flèches.', ends: 6, per: 3, multi: true,
+      volley: (p, vol) => vol.reduce((t, a) => t + (a.s === 10 ? 3 + (a.x || 0) : a.s === 9 ? 2 : a.s === 8 ? 1 : 0), 0) },
+    traineau: { cat: 'noel', t: 'La course des traîneaux', icon: '🛷', st: 'Arrivez pile à 100 points pour livrer les cadeaux.', how: 'On additionne les volées pour arriver exactement à 100. Si une volée fait dépasser 100, le traîneau dérape : elle ne compte pas. Le premier à 100 pile gagne (la volée en cours se termine pour tout le monde). 15 volées au plus.', ends: 15, per: 3, multi: true,
+      target: (G, p) => 'Il reste ' + (100 - (p.pts || 0)) + ' points à faire',
+      volley: (p, vol) => { const t = sum(vol); return (p.pts || 0) + t > 100 ? 0 : t; },
+      over: G => G.players.some(p => p.pts === 100) },
     duel: { t: 'Duel aux sets', icon: '⚔️', st: 'À deux, système de sets des duels en arc classique.', how: 'Sets de 3 flèches : 2 points de set au gagnant du set, 1 chacun en cas d’égalité. Le premier à 6 points de set gagne. À 5-5 : barrage à une flèche (FFTA, Règlements 2027, art. B.6.1.4.1).', per: 3, multi: true, two: true }
   };
+  const COLORS = ['jaune', 'rouge', 'bleu', 'noir', 'blanc'];
+  const TREE = ['blanc', 'noir', 'bleu', 'rouge', 'jaune'];
+  const col = v => v >= 9 ? 'jaune' : v >= 7 ? 'rouge' : v >= 5 ? 'bleu' : v >= 3 ? 'noir' : v >= 1 ? 'blanc' : null;
+  const CATS = [['score', 'Jeux de score'], ['prec', 'Jeux de précision'], ['noel', 'Spécial Noël 🎄']];
   const PAD = [['10++', 10, 2], ['10+', 10, 1], ['10', 10, 0], ['9', 9, 0], ['8', 8, 0], ['7', 7, 0], ['6', 6, 0], ['5', 5, 0], ['4', 4, 0], ['3', 3, 0], ['2', 2, 0], ['1', 1, 0], ['M', 0, 0]];
   const lab = a => a.x === 2 ? '10++' : a.x === 1 ? '10+' : a.s === 0 ? 'M' : String(a.s);
   const sum = arr => arr.reduce((t, a) => t + a.s, 0);
@@ -29,7 +61,8 @@
   function start(id, names){
     const g = GAMES[id];
     G = { id, at: Date.now(), cur: 0, end: 0, buf: [], done: false,
-      players: names.map(n => ({ n, ends: [], lives: 3, step: 21, best: 0, sets: 0, out: false })) };
+      players: names.map(n => ({ n, ends: [], lives: 3, step: 21, best: 0, sets: 0, out: false, pts: 0, lvl: 0 })) };
+    if (g.draw) G.draw = g.draw();
     render();
     window.scrollTo(0, 0);
   }
@@ -48,7 +81,9 @@
       if (a.sets >= 6 || b.sets >= 6) return finish();
       if (a.sets === 5 && b.sets === 5){ G.barrage = true; }
     }
+    if (g.over && g.over(G)) return finish();
     if (g.ends && G.end >= g.ends) return finish();
+    if (g.draw){ let d; do { d = g.draw(); } while (d === G.draw && Math.random() < 0.7); G.draw = d; }
     if (G.id === 'ech' && !activeIdx().length) return finish();
     G.cur = activeIdx()[0];
   }
@@ -68,6 +103,7 @@
       return closestSheet();
     }
     p.ends.push(vol);
+    if (g.volley){ const add = g.volley(p, vol, G); p.pts = (p.pts || 0) + add; p.last = add; }
     if (G.id === 'ech'){
       const t = sum(vol);
       if (t >= p.step){ p.best = p.step; p.step = Math.min(30, p.step + 1); if (p.best === 30) p.out = true; }
@@ -90,6 +126,7 @@
     if (G.id === 'g10') return p.ends.flat().filter(a => a.s === 10).length;
     if (G.id === 'ech') return p.best;
     if (G.id === 'duel') return p.sets;
+    if (GAMES[G.id].volley) return p.pts || 0;
     return sum(p.ends.flat());
   }
   const tiebreak = p => sum(p.ends.flat());
@@ -117,6 +154,7 @@
     if (all.some(a => a.x === 2)) st.x2 = 1;
     if (G.id === 'duel') st.duels = (st.duels || 0) + 1;
     if (G.id === 'ech') st.ladder = Math.max(st.ladder || 0, ...G.players.map(p => p.best));
+    if (GAMES[G.id].cat === 'noel') st.noel = (st.noel || 0) + 1;
     if (G.id === 'g300') st.best300 = Math.max(st.best300 || 0, ...G.players.map(p => score(p)));
     if (G.players.length > 1) st.multi = (st.multi || 0) + 1;
     d.history.unshift({ id: G.id, at: Date.now(), res });
@@ -176,6 +214,7 @@
       ['Grimpeur', 'Atteindre le palier 27 à l’échelle', Math.min(1, (st.ladder || 0) / 27), (st.ladder || 0) + ' / 27'],
       ['Duelliste', 'Jouer 5 duels aux sets', Math.min(1, (st.duels || 0) / 5), (st.duels || 0) + ' / 5'],
       ['Esprit de club', 'Jouer 3 défis à plusieurs', Math.min(1, (st.multi || 0) / 3), (st.multi || 0) + ' / 3'],
+      ['Esprit de Noël', 'Jouer 3 jeux de Noël', Math.min(1, (st.noel || 0) / 3), (st.noel || 0) + ' / 3'],
       ['Le cap des 250', 'Faire 250 au 300', Math.min(1, (st.best300 || 0) / 250), (st.best300 || 0) + ' / 250']
     ];
     return B.map(([t, d2, p, prog]) => ({ t, d: d2, p: Math.max(0, Math.min(1, p || 0)), prog }));
@@ -185,7 +224,7 @@
   function boardTable(){
     const g = GAMES[G.id];
     const head = h('tr', null, h('th', { text: 'Joueur' }),
-      G.id === 'ech' ? [h('th', { text: 'Palier' }), h('th', { text: 'Vies' })] : G.id === 'duel' ? [h('th', { text: 'Sets' }), h('th', { text: 'Total' })] : [h('th', { text: G.id === 'g10' ? '10' : 'Total' }), h('th', { text: 'Volées' })]);
+      G.id === 'ech' ? [h('th', { text: 'Palier' }), h('th', { text: 'Vies' })] : G.id === 'duel' ? [h('th', { text: 'Sets' }), h('th', { text: 'Total' })] : [h('th', { text: G.id === 'g10' ? '10' : GAMES[G.id].volley ? (G.id === 'sapin' ? 'Étages + guirlandes' : 'Points') : 'Total' }), h('th', { text: 'Volées' })]);
     const body = G.players.map((p, i) => h('tr', { class: i === G.cur && !G.done ? 'on' : '' }, h('th', { text: p.n + (p.out && !G.done ? ' (fini)' : '') }),
       G.id === 'ech' ? [h('td', { text: String(p.best || '–') }), h('td', { text: '♥'.repeat(Math.max(0, p.lives)) || '–' })]
         : G.id === 'duel' ? [h('td', { text: String(p.sets) }), h('td', { text: String(tiebreak(p)) })]
@@ -218,8 +257,10 @@
       } }));
       return;
     }
-    const target = G.barrage ? 'Barrage : une flèche chacun' : G.id === 'ech' ? 'Palier à franchir : ' + p.step + ' points' : G.id === 'duel' ? 'Set ' + (G.end + 1) : 'Volée ' + (G.end + 1) + (g.ends ? ' / ' + g.ends : '');
-    root.append(CT.duck(G.players.length > 1 ? 'À ' + p.n + ' de tirer ! ' + target + '.' : target + '. Entrez vos flèches après la volée.', { small: true, mood: 'calm' }));
+    const target = G.barrage ? 'Barrage : une flèche chacun' : g.target ? 'Volée ' + (G.end + 1) + (g.ends ? ' / ' + g.ends : '') + ' — ' + g.target(G, p) : G.id === 'ech' ? 'Palier à franchir : ' + p.step + ' points' : G.id === 'duel' ? 'Set ' + (G.end + 1) : 'Volée ' + (G.end + 1) + (g.ends ? ' / ' + g.ends : '');
+    const prev = G.players[(G.cur + G.players.length - 1) % G.players.length];
+    const lastTxt = g.volley && prev.last != null && prev.ends.length ? (G.players.length > 1 ? prev.n + ' : ' : 'Volée précédente : ') + '+' + prev.last + (prev.last === 1 ? ' point' : ' points') + '. ' : '';
+    root.append(CT.duck([lastTxt + (G.players.length > 1 ? 'À ' + p.n + ' de tirer !' : ''), target + '.'].filter(Boolean), { small: true, mood: 'calm' }));
     const cur = h('div', { class: 'dbuf' });
     for (let i = 0; i < per; i++){ const a = G.buf[i]; cur.append(h('span', { class: 'dslot' + (a ? ' on v' + Math.min(10, a.s) : ''), text: a ? lab(a) : '·' })); }
     cur.append(h('span', { class: 'dtot num', text: G.buf.length ? String(sum(G.buf)) : '' }));
@@ -233,17 +274,20 @@
 
   function homeView(root){
     root.append(h('h2', { text: 'Défis' }));
-    root.append(CT.duck('Envie de jouer ? Choisissez un défi : seul pour battre votre record, ou à plusieurs en passant le téléphone. Entrez vos flèches après chaque volée, je compte !', { cls: 'lead' }));
+    root.append(CT.duck('Envie de jouer ? Dix défis : des jeux de score, des jeux de précision et, en ce moment, des jeux de Noël. Seul pour battre votre record, ou à plusieurs en passant le téléphone. Entrez vos flèches après chaque volée, je compte !', { cls: 'lead' }));
     const d = data();
+    const cats = new Date().getMonth() === 11 ? [CATS[2], CATS[0], CATS[1]] : CATS;   // en décembre, Noël d'abord
+    cats.forEach(([cat, title]) => {
     const grid = h('div', { class: 'dgames' });
-    Object.entries(GAMES).forEach(([id, g]) => {
+    Object.entries(GAMES).filter(([id, g]) => (g.cat || 'score') === cat).forEach(([id, g]) => {
       const rec = d.records[id];
       grid.append(h('button', { type: 'button', class: 'dgame', onclick: () => setup(id) },
         h('span', { class: 'di', 'aria-hidden': 'true', text: g.icon }),
         h('span', { class: 'dt', text: g.t }), h('span', { class: 'ds', text: g.st }),
         rec ? h('span', { class: 'dr', text: 'Record : ' + rec.sc + ' (' + rec.n + ')' }) : null));
     });
-    root.append(grid);
+    root.append(h('h3', { class: 'hhead', text: title }), grid);
+    });
 
     const bs = badges(), got = bs.filter(b => b.p >= 1).length;
     root.append(h('h3', { class: 'hhead', text: 'Badges · ' + got + ' / ' + bs.length }));
