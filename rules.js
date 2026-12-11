@@ -60,6 +60,20 @@
         poulies: 'Puissance maximale 60 lb. Viseur avec réglages et niveau, œilleton et décocheur autorisés (le décocheur ne doit pas être fixé à demeure). Point d’appui au plus à 6 cm en arrière du point de pivot.',
         barebow: 'Ni viseur ni stabilisateur, pas de clicker. L’arc, avec tous ses poids et accessoires, doit passer dans un anneau de 12,2 cm de diamètre. Décalage des doigts et ancrage décalé autorisés. Point d’appui au plus à 2 cm en arrière du point de pivot.'
       } },
+    { id: 'w-viseur', t: 'Viseur et aides à la visée', src: ['waB3'],
+      d: ['Le règlement du viseur dépend du type d’arc (articles 9.1.5, 9.2.6 et 9.3 du Livre 3).'],
+      by: {
+        recurve: 'Un seul viseur, avec un seul point de visée. Interdits : prisme, lentille ou loupe, niveau, et toute pièce électrique ou électronique. Réglages latéral et vertical autorisés, ainsi qu’une extension. Le point de visée ne doit pas entrer de plus de 2 cm dans la ligne de visée : une fibre optique plus longue doit être coudée après 2 cm, son autre bout hors de la vue. Une réglette des distances est permise si elle n’aide pas à viser. Sur la corde : un seul repère de lèvre ou de nez, aucun œilleton ni repère de visée, et la fin du pontage ne doit pas être dans le champ de vision à l’ancrage.',
+        poulies: 'Réglages latéral et vertical autorisés, ainsi qu’un niveau, des lentilles grossissantes et des prismes. Les points en fibre optique sont permis, éclairés au besoin par un bâton lumineux chimique enfermé pour ne gêner personne. Sur la corde : œilleton, dispositif qui maintient l’œilleton aligné, repères de lèvre et de nez, boucle de décoche. Aucune pièce électrique ou électronique.',
+        barebow: 'Aucun viseur. L’arc doit être nu (sauf le repose-flèche) : pas de saillie, de repère, de défaut ou de lamelle dans la fenêtre qui pourrait aider à viser, et tout marquage dans cette zone doit être masqué par un adhésif. Aucun repère sur la corde, ni de lèvre ni de nez. Décalage des doigts et ancrage décalé autorisés.'
+      },
+      warn: 'Les lunettes ne doivent pas avoir de verres à micro-trous ni de repère de visée.' },
+    { id: 'w-electro', t: 'Téléphone, montre et appareils électroniques', src: ['waB3'],
+      d: ['Tout appareil électrique ou électronique fixé sur le matériel est interdit, de même que les communications vocales, casques et réducteurs de bruit devant la ligne d’attente (article 9.4.2).',
+        'Devant la ligne d’attente, un téléphone ou une montre sont permis seulement pour relever les impacts, photographier les flèches et les feuilles de marque, ou suivre des données physiologiques comme le rythme cardiaque, sans gêner la vue des autres (article 9.4.1).',
+        'Un logiciel qui aide à régler le viseur est interdit partout sur le terrain, y compris derrière la ligne, jusqu’à l’espace du public (article 9.4.2).',
+        'Jumelles et longues-vues servent seulement à repérer les flèches, pas à mesurer les distances ; le haut d’une longue-vue doit rester sous l’aisselle de l’archer en pleine allonge (article 9.5).'],
+      warn: 'En compétition, n’utilisez pas les conseils de correction du viseur du Carnet de tir sur le terrain : un logiciel d’aide au réglage du viseur y est interdit. Relever vos impacts et suivre votre rythme cardiaque avec la montre restent permis.' },
     { id: 'w-fleches', t: 'Flèches', src: ['waB3'],
       d: ['Diamètre du tube : 9,3 mm au maximum. Pointe : 9,4 mm au maximum. Le « wrap » ne compte pas dans le diamètre mais ne doit pas dépasser 22 cm depuis la gorge de l’encoche.',
         'Le matériel de l’archer ne doit comporter aucun motif de camouflage.'] },
