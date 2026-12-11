@@ -135,6 +135,7 @@
     }
     // repères de calage
     const small = st.mode === 'arr';
+    const role = p.calib.length === 4 ? CT.calibOrder(p.calib) : null;
     p.calib.forEach((q, i) => {
       const o = toScr(q.x, q.y, V);
       c.beginPath(); c.arc(o.x, o.y, small ? 7 : 11, 0, 7);
@@ -143,7 +144,7 @@
       c.lineWidth = 1.2; c.strokeStyle = '#fff'; c.stroke();
       if (!small){
         c.fillStyle = '#000'; c.font = '700 11px Barlow, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(LET[i], o.x, o.y + 0.5);
+        c.fillText(LET[role ? role.indexOf(i) : i], o.x, o.y + 0.5);
       }
     });
     // flèches
@@ -223,7 +224,7 @@
     el.arr.style.opacity = calOk ? 1 : .5;
     if (st.mode === 'cal'){
       el.hint.textContent = p.calib.length < 4
-        ? 'Repère ' + (p.calib.length + 1) + '/4 : bord extérieur de la cible, ' + DIRS[p.calib.length]
+        ? 'Repère ' + (p.calib.length + 1) + '/4 : bord extérieur de la cible (haut, droite, bas, gauche, dans l’ordre voulu)'
         : 'Glissez les repères pour affiner, puis étape 2';
     } else el.hint.textContent = 'Touchez chaque flèche · pincez pour zoomer';
     CT.clear(el.chips);

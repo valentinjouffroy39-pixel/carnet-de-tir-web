@@ -22,9 +22,27 @@
   };
 
   /* ---------- Étalonnage affine à partir des 4 points (haut, droite, bas, gauche) ---------- */
+  /* Rôle de chaque repère d'après sa position sur la photo (haut, droite, bas, gauche),
+     quel que soit l'ordre dans lequel l'archer les a touchés. Renvoie [iHaut, iDroite, iBas, iGauche]. */
+  const PERMS = (() => { const out = [], a = [0, 1, 2, 3];
+    const rec = (k) => { if (k === 4) { out.push(a.slice()); return; } for (let i = k; i < 4; i++){ [a[k], a[i]] = [a[i], a[k]]; rec(k + 1); [a[k], a[i]] = [a[i], a[k]]; } };
+    rec(0); return out; })();
+  const DIRV = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  CT.calibOrder = function(c){
+    if (!c || c.length !== 4) return [0, 1, 2, 3];
+    const mx = (c[0].x + c[1].x + c[2].x + c[3].x) / 4, my = (c[0].y + c[1].y + c[2].y + c[3].y) / 4;
+    const dir = c.map(q => { const dx = q.x - mx, dy = q.y - my, n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; });
+    let best = [0, 1, 2, 3], bs = -Infinity;
+    PERMS.forEach(pm => {
+      let sc = 0; for (let r = 0; r < 4; r++) sc += dir[pm[r]][0] * DIRV[r][0] + dir[pm[r]][1] * DIRV[r][1];
+      if (sc > bs + 1e-9){ bs = sc; best = pm.slice(); }
+    });
+    return best;
+  };
   CT.affine = function(c){
     if (!c || c.length !== 4) return null;
-    const [T, R, B, L] = c;
+    const o = CT.calibOrder(c);
+    const T = c[o[0]], R = c[o[1]], B = c[o[2]], L = c[o[3]];
     const A = {
       cx: (T.x + R.x + B.x + L.x) / 4, cy: (T.y + R.y + B.y + L.y) / 4,
       ax: (R.x - L.x) / 2, ay: (R.y - L.y) / 2,
