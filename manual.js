@@ -168,6 +168,27 @@
           barebow: 'Même matériel qu’en classique. Gardez un repose-flèche simple et bien centré.',
           poulies: 'Lame, capture ou repose-flèche rétractable. Réglez la hauteur et le centrage, puis la synchronisation : le bras du repose-flèche doit arriver à la verticale quand les cames franchissent le pic d’effort.'
         } },
+      { id: 'repose-mag', t: 'Repose-flèches magnétiques (CL10 et similaires)', st: ['recurve', 'barebow'], tags: ['CL10', 'Arc Système', 'monorest', 'Spigarelli', 'ZT', 'Micro 3', 'Shibuya', 'Ultima', 'Gillo', 'aimant', 'tige', 'épingle'],
+        d: ['Une tige fine (épingle) soutient la flèche et s’efface au passage de l’empennage, puis un aimant la ramène en place. Deux familles : ceux qui se vissent par le second filetage 5/16" du berger, avec une platine (Arc Système CL10, Spigarelli ZT et Micro 3, Gillo…), et ceux qui se collent dans la fenêtre (Shibuya Ultima).',
+          'Les mêmes principes valent pour tous : la tige porte la flèche juste sous le berger, à la bonne hauteur, avec un retour adapté au poids des flèches.'],
+        steps: [
+          'Montage : vissez la platine sous le berger, ou collez le repose-flèche sur une fenêtre propre et dégraissée. Serrez avec la clé fournie, sans rallonge.',
+          'Position : le point de contact entre la flèche et la tige doit se trouver au niveau du berger, à l’aplomb du point de pivot de la poignée. Un contact un peu en arrière est toléré, jamais en avant.',
+          'Hauteur : réglez la tige pour que le tube soit centré sur la pointe du berger, en tenant compte du diamètre de vos flèches.',
+          'Longueur de tige : elle doit dépasser juste assez pour porter la flèche. Trop longue, elle accroche ou déchire l’empennage ; trop courte, elle retient le tube au lâcher.',
+          'Retour (force de l’aimant) : plus ferme pour des flèches lourdes ou des pointes lourdes, plus sensible pour des flèches légères ou des plumes fragiles. Évitez les réglages extrêmes.',
+          'Contrôle : tirez quelques flèches et regardez l’empennage et la tige. Une trace de frottement impose de revoir la hauteur, la longueur de tige ou l’orientation de la plume de coq.',
+          'Une fois la hauteur trouvée, réglez le berger (position et tension) puis le point d’encochage.'
+        ],
+        list: [
+          ['Arc Système CL10', 'Quatre réglages, dans cet ordre. 1) Montage par la vis 5/16" et la rondelle crantée ; le corps bascule pour la hauteur (réglage d’usine à mi-course). 2) Hauteur et inclinaison de l’épingle par la vis à l’arrière du corps, vis de basculement du bas au milieu de sa lumière. 3) Sensibilité, avant le réglage latéral : visser rend l’épingle plus sensible et la rapproche du berger ; dévisser la rend plus ferme. 4) Latéral : desserrez la vis d’environ un quart de tour, réglez la sortie de l’épingle à la main, resserrez doucement. Ne touchez jamais au palier en laiton (croix rouge) en dehors de l’entretien de saison. Versions spéciales pour poignées Win&Win et Hoyt Ion X (anciens modèles).'],
+          ['Spigarelli ZT', 'Fixation par le second filetage 5/16" du berger. Hauteur du bras réglable selon le diamètre des tubes, force de l’aimant réglable.'],
+          ['Spigarelli Micro 3', 'Réglages micrométriques sur deux axes. Trois diamètres de tige au choix, selon le poids des flèches.'],
+          ['Shibuya Ultima', 'Se colle dans la fenêtre. Réglage vertical et horizontal du bras ; passe de droitier à gaucher en retournant le bras.'],
+          ['Gillo universel', 'Fixation 5/16", réglage micrométrique, aimant réversible.']
+        ],
+        tip: 'Entretien de saison (CL10) : démontez, nettoyez le corps au pinceau, huilez les points indiqués par la notice avec une huile fine (machine à coudre), ébavurez le bout de l’épingle si vous la recoupez, puis refaites les réglages.',
+        warn: 'Une sensibilité trop forte peut faire coller l’épingle dans la fenêtre. Suivez toujours la notice de votre modèle : les vis et les sens de réglage changent d’une marque à l’autre.' },
       { id: 'clicker', t: 'Clicker', st: ['recurve'], tags: ['allonge', 'déclencheur', 'lame'],
         d: ['Lamelle fixée sur la poignée qui s’appuie sur la flèche. Quand la pointe passe, la lame tombe et fait un « clic » : c’est à la fois un contrôle d’allonge et un signal de lâcher.', 'Placez-la pour que le clic arrive quand vous êtes à pleine allonge et en position, puis ajustez par petits pas.'],
         by: { recurve: 'Utilisé à tout niveau pour garder une allonge constante.', barebow: 'Interdit par le règlement (World Archery).', poulies: 'Sans objet : les cames fixent l’allonge.' } },
