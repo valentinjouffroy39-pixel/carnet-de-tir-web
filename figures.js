@@ -130,6 +130,25 @@
           ${txt(90, 176, 'Groupe en bas à gauche', { fs: 11 })}${txt(274, 176, 'Broche : bas et gauche', { fs: 11 })}</svg>`;
       })() },
 
+    corde: { cap: 'Corde à boucle continue : boucles pontées aux deux bouts, pontage central à l’endroit de la prise de corde, et repères d’encochage posés en dernier.',
+      svg: `<svg viewBox="0 0 360 170" role="img" aria-label="Schéma d’une corde à boucle continue">
+        <path d="M44 70H316" stroke="var(--accent)" stroke-width="2.2"/>
+        <path d="M44 70c-14 0-26-7-26-16s12-16 26-16" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 38v32" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 70H82" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M316 70c11 0 20-5 20-12s-9-12-20-12" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M316 46v24" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M286 70H316" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="150" y="65" width="74" height="10" rx="3" fill="var(--ink)"/>
+        <rect x="171" y="60" width="5" height="20" rx="1.5" fill="var(--gold)" stroke="var(--ink)"/>
+        <rect x="183" y="60" width="5" height="20" rx="1.5" fill="var(--gold)" stroke="var(--ink)"/>
+        ${txt(30, 22, 'Boucle haute', { a: 'start', fs: 11, w: 700 })}${txt(30, 104, 'Pontage de boucle', { a: 'start', fs: 11 })}${txt(30, 118, 'et jonction', { a: 'start', fs: 11, c: 'var(--muted)', w: 500 })}
+        ${txt(330, 30, 'Boucle basse', { a: 'end', fs: 11, w: 700 })}
+        ${txt(187, 104, 'Pontage central', { fs: 11, w: 700 })}${txt(187, 118, 'prise de corde + 1 cm de chaque côté', { fs: 10.5, c: 'var(--muted)', w: 500 })}
+        <path d="M180 58V44" stroke="var(--muted)"/>${txt(180, 38, 'Points d’encochage', { fs: 11 })}
+        ${txt(110, 62, 'Faisceau de brins', { fs: 10.5, c: 'var(--accent)', w: 500 })}
+        ${txt(180, 158, 'Corde ≈ 3 à 3,5 pouces plus courte que l’arc', { fs: 11, c: 'var(--muted)', w: 500 })}</svg>` },
+
     stringwalk: { cap: 'Décalage des doigts (arc nu) : la main reste au même ancrage, mais en prenant la corde plus bas, l’encoche remonte et la flèche pointe plus bas, pour les cibles proches.',
       svg: (() => {
         const panel = (x, nockY, tilt, t1, t2) => {

@@ -320,3 +320,8 @@ main{padding-top:14px}
 /* Application Android : marges des barres système */
 .top{padding-top:calc(10px + env(safe-area-inset-top, 0px))}
 .tabbar{padding-bottom:calc(4px + env(safe-area-inset-bottom, 0px))}
+
+/* Listes descriptives du manuel */
+.mlist{margin:8px 0 4px}
+.mlist dt{font-weight:700;margin-top:8px}
+.mlist dd{margin:2px 0 0;color:var(--ink)}

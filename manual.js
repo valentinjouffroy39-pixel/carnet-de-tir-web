@@ -48,6 +48,32 @@
           recurve: 'La puissance gravée correspond à l’allonge de référence du fabricant. Si votre allonge est plus longue ou plus courte, la puissance réelle change d’environ 2 lb par pouce. Les vis de branches permettent un réglage fin dans la plage prévue.',
           barebow: 'On tient longtemps l’ancrage sans l’aide d’un clicker : une puissance que vous maîtrisez sans trembler vaut mieux qu’un arc plus fort.'
         }, warn: 'Montez en puissance progressivement. Un arc trop fort abîme l’épaule et dégrade la technique.' },
+      { id: 'taille', t: 'Taille de l’arc : poignée et branches', tags: ['taille', 'longueur', 'poignée', 'branches', 'pouces', '66', '68', '70'],
+        d: ['La longueur d’un arc classique se lit en pouces, d’une pointe à l’autre en suivant la courbure, arc débandé. Elle vient de l’addition d’une poignée (23, 25 ou 27 pouces) et d’une paire de branches courtes, moyennes ou longues : chaque taille au-dessus ajoute 2 pouces.',
+          'Le marquage des branches (longueur et puissance) est donné pour une poignée de 25 pouces. Sur une poignée de 23 pouces, l’arc fait 2 pouces de moins et environ 2 lb de plus ; sur 27 pouces, 2 pouces de plus et environ 2 lb de moins.'],
+        table: [['Poignée', 'Branches courtes', 'Moyennes', 'Longues'],
+          ['23 pouces', '64"', '66"', '68"'], ['25 pouces', '66"', '68"', '70"'], ['27 pouces', '68"', '70"', '72"']],
+        table2: [['Votre allonge', 'Taille conseillée'],
+          ['27 pouces ou moins', '66"'], ['28 pouces', '68"'], ['29 pouces ou plus', '70"']],
+        table2Cap: 'Exemple d’un fabricant de branches (allonge AMO, poignée de 25 pouces). Les tableaux varient un peu d’une marque à l’autre.',
+        by: {
+          recurve: 'Choisissez d’abord la taille totale d’après votre allonge, puis la combinaison poignée + branches. Un arc trop court pour l’allonge pince les doigts, devient plus dur en fin de traction et pardonne moins ; un arc trop long est plus lent.',
+          barebow: 'Même règle qu’en classique. Un arc un peu plus long garde un angle de corde plus doux quand on prend la corde plus bas (décalage des doigts).',
+          poulies: 'On ne parle pas de poignée et de branches séparées : la taille est l’entraxe (distance d’un axe de came à l’autre), et l’allonge se règle sur les cames. Un entraxe long est en général plus stable à la visée.'
+        }, tip: 'Les branches au standard ILF se montent sur toutes les poignées ILF : vous pouvez garder votre poignée et changer seulement de branches quand votre puissance ou votre allonge évolue.' },
+      { id: 'matieres', t: 'Matières des branches', tags: ['bois', 'carbone', 'fibre de verre', 'mousse', 'foam', 'noyau', 'composite'],
+        d: ['Une branche est un « sandwich » : un noyau au centre, recouvert de couches de fibres collées à la résine. La matière du noyau et des couches change la vitesse, la stabilité et le prix.'],
+        list: [
+          ['Plastique moulé chargé de fibres de verre', 'Arcs d’initiation et de club. Très robuste et bon marché, mais lourd et peu rapide.'],
+          ['Bois lamellé + fibre de verre', 'Le classique du débutant. Tolérant et doux à tirer, mais plus sensible à la torsion, à la chaleur et à l’humidité. On en change souvent en montant en puissance.'],
+          ['Noyau bois (érable, bambou) + carbone + fibre de verre', 'Milieu et haut de gamme : plus de vitesse que le bois seul, en gardant une sensation douce.'],
+          ['Noyau mousse + carbone', 'Haut de gamme : branches légères, rapides et stables quand la température change. Plus chères et plus exigeantes avec un tir irrégulier.']
+        ],
+        by: {
+          recurve: 'Pour débuter, des branches économiques en bois et fibre de verre, à faible puissance : vous les changerez en progressant. Investissez plutôt dans une bonne poignée.',
+          barebow: 'Mêmes branches qu’en classique. Des branches stables (carbone) aident à garder une hauteur de vol régulière sans viseur pour compenser.',
+          poulies: 'Branches en composite (fibre de verre et résine) conçues avec les cames par le fabricant : on ne choisit pas leur matière à part.'
+        }, warn: 'Vérifiez dans la notice des branches la matière de corde autorisée : une corde en fibres très peu élastiques peut abîmer des branches qui ne sont pas prévues pour.' },
       { id: 'anatomie', t: 'Anatomie : poignée, branches, corde', tags: ['poignée', 'pont', 'branches', 'démontable'],
         d: ['La poignée (ou « pont ») porte la fenêtre, le repose-flèche, le berger, le viseur et les logements de branches. Les branches stockent l’énergie. La corde la transmet à la flèche.'],
         by: {
@@ -90,16 +116,21 @@
         d: ['Petit piston à ressort vissé dans la poignée, juste au-dessus du repose-flèche. Sa pointe appuie sur le côté de la flèche et amortit la première flexion latérale (le « paradoxe de l’archer ») pour que la flèche parte droite.',
           'Trois réglages : le centrage (la position latérale), la hauteur du repose-flèche et la tension du ressort.'],
         steps: [
-          'Position : vissez le berger pour que la pointe de la flèche soit environ une demi à une largeur de flèche à gauche du plan de la corde (pour un droitier, vu de derrière ; à droite pour un gaucher).',
-          'Hauteur : réglez le repose-flèche pour que le piston touche la flèche à mi-hauteur.',
-          'Tension : départ à mi-course du ressort.',
-          'Tirez quelques flèches, puis affinez avec le test de la flèche nue.'
+          'Réglage à l’arrêt — hauteur : réglez le repose-flèche pour que la pointe du berger touche le milieu du tube.',
+          'Réglage à l’arrêt — position : arc droit, corde alignée sur les repères de centrage des branches ; vissez le berger pour que la pointe de la flèche dépasse juste à gauche de la corde, d’environ un demi-diamètre de tube (droitier vu de derrière ; à droite pour un gaucher).',
+          'Réglage à l’arrêt — tension : ressort à mi-course. Le piston doit rentrer en douceur et ressortir franchement.',
+          'Premier réglage en tir : test de la flèche nue à 15–20 m (onglet Flèches). Flèche nue à gauche du groupe (droitier) : assouplissez le ressort ; à droite : durcissez-le.',
+          'Test en reculant : réglez le viseur pour 15 m et n’y touchez plus. Visez toujours le même point, en haut de la cible, et tirez une ou deux flèches à 5, 10, 15, 20, 25 et 30 m. Faites-le sans vent, en salle si possible.',
+          'Lecture (droitier) : impacts alignés verticalement = bon réglage. Impacts qui partent vers la droite à mesure qu’on recule : durcissez le ressort. Vers la gauche : assouplissez-le. Impacts en courbe : corrigez la position du berger.',
+          'Agissez par quart de tour, une seule chose à la fois, et refaites le test après chaque changement.',
+          'Réglage fin : à votre distance de concours, comparez des groupes en durcissant puis en assouplissant d’un quart de tour, et gardez le réglage qui groupe le mieux. Recentrez ensuite le viseur.'
         ],
         by: {
           recurve: 'Indispensable. Une flèche nue qui part à gauche du groupe (droitier) indique une flèche trop rigide : diminuez la tension. À droite : trop souple, augmentez-la. Une trace en diagonale lors du test en reculant (tirs à distances croissantes) signale une tension à corriger, une courbe en « C » une position de berger à revoir.',
           barebow: 'Autorisé : même rôle et même réglage qu’en classique, avec une grande attention portée à la flèche nue puisqu’il n’y a ni viseur ni clicker pour compenser.',
           poulies: 'Pas de berger : la flèche repose sur le repose-flèche. On règle sa hauteur pour que la flèche passe à hauteur des trous « berger » de la poignée (point de départ), puis on affine au test papier.'
-        }, warn: 'Un ressort trop faible s’écrase en fin d’allonge et la flèche peut toucher la poignée. Le berger ne rattrape pas une flèche de mauvaise raideur.' },
+        }, tip: 'Notez chaque réglage (position, nombre de tours de ressort) dans les notes de la séance : vous pourrez revenir à un réglage qui groupait bien.',
+        warn: 'Un ressort trop faible s’écrase en fin d’allonge et la flèche peut toucher la poignée. Le berger ne rattrape pas une flèche de mauvaise raideur : si la tension arrive en butée, changez de ressort ou revoyez le spine.' },
       { id: 'repose', t: 'Repose-flèche', st: ALL, tags: ['lame', 'capture', 'rétractable'],
         d: ['Il soutient la flèche avant le lâcher. Sa hauteur place l’axe de la flèche face au piston (classique, nu) ou aux trous « berger » (poulies).'],
         by: {
@@ -111,10 +142,20 @@
         d: ['Lamelle fixée sur la poignée qui s’appuie sur la flèche. Quand la pointe passe, la lame tombe et fait un « clic » : c’est à la fois un contrôle d’allonge et un signal de lâcher.', 'Placez-la pour que le clic arrive quand vous êtes à pleine allonge et en position, puis ajustez par petits pas.'],
         by: { recurve: 'Utilisé à tout niveau pour garder une allonge constante.', barebow: 'Interdit par le règlement (World Archery).', poulies: 'Sans objet : les cames fixent l’allonge.' } },
       { id: 'viseur', t: 'Viseur', st: ['recurve', 'poulies'], fig: 'viseur', tags: ['viseur', 'broche', 'lunette', 'œilleton', 'niveau'],
-        d: ['Fixé sur la poignée, il porte la broche (ou la lunette). Règle de correction : déplacez le viseur dans le sens de l’erreur. Groupe à gauche : viseur à gauche. Groupe en bas : viseur vers le bas.'],
+        d: ['Fixé sur la poignée, il porte la broche (ou la lunette). Règle de correction : déplacez le viseur dans le sens de l’erreur. Groupe à gauche : viseur à gauche. Groupe en bas : viseur vers le bas.',
+          'Montez d’abord tous les accessoires que vous utiliserez (corde, stabilisation, repose-flèche, berger) : chacun change la position des impacts.'],
+        steps: [
+          'Montage : fixez le viseur avec l’extension réglée à mi-course. Plus la broche est loin de l’œil, plus le moindre écart se voit, mais plus il faut de course verticale pour les longues distances.',
+          'Centrage de départ : arc tenu bien droit, alignez la broche dans le plan formé par la corde et les repères de centrage des branches.',
+          'Premier repère : à courte distance (10 m, ou 18 m en salle), tirez des groupes de 3 à 6 flèches sur un même point et réglez d’abord la hauteur.',
+          'Corrigez toujours sur le centre du groupe, dans le sens de l’erreur, par petits pas (quelques crans), puis retirez un groupe.',
+          'Repères de distance : reculez par étapes (20, 30, 50, 70 m) et notez la position de la broche pour chacune sur la réglette ou dans vos notes. Entre deux distances, le repère se place entre les deux.',
+          'Pendant les tests du berger, ne touchez plus au réglage gauche–droite du viseur.',
+          'Revérifiez le réglage gauche–droite après chaque changement de corde, de flèches ou de berger.'
+        ],
         by: {
-          recurve: 'Broche simple. Le règlement interdit l’œilleton et tout repère de visée sur la corde.',
-          poulies: 'Broches ou lunette, souvent avec un niveau à bulle et un œilleton sur la corde : l’œil voit le trou de l’œilleton, la lunette puis la broche.',
+          recurve: 'Broche simple. Le règlement interdit l’œilleton et tout repère de visée sur la corde. Gardez toujours la même image de corde (la corde floue passe au même endroit de la fenêtre ou de la broche) : si elle change, le groupe se décale à gauche ou à droite.',
+          poulies: 'Avant les repères, mettez la lunette de niveau. 2e axe : arc calé bien vertical (étau et niveau), réglez la lunette pour que sa bulle soit au centre. 3e axe : inclinez l’arc vers l’avant puis vers l’arrière, la bulle doit rester au centre ; sinon, réglez le 3e axe. Puis placez l’œilleton pour voir la lunette centrée dans son trou, tête droite, à l’ancrage. Ensuite, mêmes étapes de repères que ci-dessus.',
           barebow: 'Interdit : la visée se fait sans viseur.'
         }, tip: 'Corrigez avec le centre de votre groupe, pas avec la flèche la plus excentrée : le nuage de points de l’appli vous donne ce décalage.' },
       { id: 'stabilisation', t: 'Stabilisation', st: ['recurve', 'poulies', 'barebow'], tags: ['stabilisateur', 'barres', 'barres en V', 'poids'],
@@ -177,6 +218,33 @@
         d: ['Tiller égal ou légèrement positif. Point d’encochage autour de 4 mm au-dessus de l’équerre pour commencer. Berger réglé finement. La raideur des flèches se choisit avec le test de la flèche nue (voir l’onglet Flèches).'] }
     ] },
 
+    { id: 'atelier', title: 'Fabriquer une corde', intro: 'Corde à boucle continue pour arc classique ou arc nu : la plus répandue en tir sur cible.', items: [
+      { id: 'c-choix', t: 'Matière, nombre de brins et longueur', st: ['recurve', 'barebow'], tags: ['corde', 'brins', 'dacron', 'fast flight', '8125', 'flamande', 'boucle continue', 'AMO'],
+        d: ['Deux façons de faire : la corde flamande (brins tressés, boucles intégrées) et la corde à boucle continue, faite d’un seul fil enroulé sur un gabarit. La boucle continue est plus simple, bien équilibrée et solide.',
+          'Matière : le Dacron est élastique et convient aux arcs d’initiation et aux arcs en bois anciens ; les fibres modernes (type Fast Flight, 8125, 652…) s’allongent très peu et rendent la corde plus rapide, si la notice des branches les accepte.',
+          'Nombre de brins : il dépend de la puissance et de la matière. Plus de brins = corde plus lente mais plus stable. Tableau indicatif :'],
+        table: [['Puissance', 'Dacron', 'Fibre moderne'], ['20–25 lb', '8 brins', '12 brins'], ['25–35 lb', '10 brins', '14 brins'], ['35–45 lb', '12 brins', '16 brins'], ['45–55 lb', '14 brins', '18 brins']],
+        table2: [['Taille de l’arc', 'Corde (environ)'], ['66"', '62,5"'], ['68"', '64,5"'], ['70"', '66,5"']],
+        table2Cap: 'Longueur d’une corde : environ 3 à 3,5 pouces de moins que l’arc. Le fabricant des branches donne la valeur exacte ; sinon, mesurez une corde qui convient, en tension sur le gabarit.',
+        tip: 'Pour une allonge de plus de 30 pouces, ajoutez 2 brins. Le nombre de brins et le diamètre du pontage doivent faire tenir l’encoche : la flèche reste suspendue à la corde et se décroche avec une petite tape.' },
+      { id: 'c-fab', t: 'Fabrication pas à pas (boucle continue)', st: ['recurve', 'barebow'], fig: 'corde', tags: ['gabarit', 'métier', 'pontage', 'tranche-fil', 'boucles', 'serveur'],
+        d: ['Matériel : un gabarit (métier) réglable, une bobine de fil de corde, du fil de pontage (tranche-fil) et un enrouleur, de la cire, des ciseaux et un mètre ruban.'],
+        steps: [
+          'Réglez le gabarit : montez-y l’ancienne corde (ou réglez-le à la longueur voulue) et ajustez la tension.',
+          'Attachez le fil à un poteau et faites autant de tours complets que la moitié du nombre de brins (16 brins = 8 tours), avec une tension bien régulière. Nouez les deux bouts.',
+          'Pontez les boucles : à chaque extrémité, pontez le faisceau sur la longueur de la boucle. La boucle du haut est un peu plus grande que celle du bas, pour passer sur la poupée de la branche.',
+          'Tournez les poteaux pour fermer les boucles, puis pontez ensemble les deux faisceaux sur quelques centimètres à la sortie de chaque boucle : c’est la jonction.',
+          'Mettez la corde en tension, cirez-la bien, puis donnez-lui quelques torsades.',
+          'Pontage central : posez-le à l’endroit de la prise de corde, en le faisant dépasser d’environ 1 cm de chaque côté des doigts. Spires serrées et jointives, toujours dans le même sens.',
+          'Arrêtez le pontage par un nœud caché : passez la fin du fil sous les dernières spires, puis tirez pour le bloquer et coupez net.',
+          'Rodage : montez la corde sur l’arc et laissez-le bandé une nuit. Réglez ensuite la hauteur de corde avec les torsades, puis posez les points d’encochage.'
+        ],
+        warn: 'Contrôlez la corde à chaque séance : un brin coupé ou un pontage qui glisse impose de la remplacer. Ne tirez jamais à vide, même pour essayer une corde neuve.' },
+      { id: 'c-poulies', t: 'Et pour l’arc à poulies ?', st: ['poulies'], tags: ['câbles', 'presse', 'corde poulies'],
+        d: ['Corde et câbles d’un arc à poulies sont faits sur mesure, à des longueurs précises qui règlent le calage des cames. On les remplace en jeu complet, arc détendu dans une presse.'],
+        by: { poulies: 'Commandez un jeu de corde et câbles aux mesures du fabricant et confiez le montage à un atelier équipé d’une presse. Un démontage sans presse est dangereux.' } }
+    ] },
+
     { id: 'ordre', title: 'Ordre de réglage', intro: 'Un fil rouge pour ne pas tout toucher en même temps.', items: [
       { id: 'ordre-recurve', t: 'Classique : de la hauteur de corde au viseur', st: ['recurve'], tags: ['ordre', 'montage'],
         steps: ['Contrôle du matériel : vis, branches, corde.', 'Hauteur de corde.', 'Tiller.', 'Point d’encochage et position du berger.', 'Hauteur du repose-flèche et tension du berger.', 'Clicker.', 'Viseur.', 'Stabilisation.', 'Test de la flèche nue pour affiner la raideur.'] },
@@ -199,7 +267,7 @@
   /* ---------- Rendu ---------- */
   const norm = s => (s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '');
   function itemText(it){
-    return norm([it.t, (it.tags || []).join(' '), (it.d || []).join(' '), Object.values(it.by || {}).join(' '), (it.steps || []).join(' '), it.tip, it.warn].join(' '));
+    return norm([it.t, (it.tags || []).join(' '), (it.d || []).join(' '), Object.values(it.by || {}).join(' '), (it.steps || []).join(' '), (it.list || []).flat().join(' '), it.tip, it.warn].join(' '));
   }
   function badge(k){ return h('span', { class: 'badge ' + k, text: NAMES[k] }); }
 
@@ -271,6 +339,17 @@
       h('summary', null, h('span', { text: it.t }), tags));
     const body = h('div', { class: 'body' });
     (it.d || []).forEach(p => body.append(h('p', { text: p })));
+    const table = (rows, cap) => {
+      const [head, ...rest] = rows;
+      const box = h('div', { class: 'rtab-wrap' }, h('table', { class: 'rtab' },
+        h('thead', null, h('tr', null, head.map(c => h('th', { text: c })))),
+        h('tbody', null, rest.map(r => h('tr', null, r.map((c, i) => h(i ? 'td' : 'th', { text: c })))))));
+      body.append(box);
+      if (cap) body.append(h('p', { class: 'muted small', text: cap }));
+    };
+    if (it.table) table(it.table, it.tableCap);
+    if (it.table2) table(it.table2, it.table2Cap);
+    if (it.list) body.append(h('dl', { class: 'mlist' }, it.list.flatMap(([a, b]) => [h('dt', { text: a }), h('dd', { text: b })])));
     if (it.fig) body.append(...CT.figNode(it.fig));
     if (it.steps && it.steps.length) body.append(h('ol', { class: 'steps' }, it.steps.map(s => h('li', { text: s }))));
     if (it.by){
