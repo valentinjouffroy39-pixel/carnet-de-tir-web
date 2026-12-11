@@ -127,7 +127,7 @@
     else t = fmt(S.left || 0);
     if (els.time.textContent !== t) els.time.textContent = t;
     const light = lightOf();
-    if (els.panel.dataset.light !== light){ els.panel.dataset.light = light; els.status.textContent = texts().st; }
+    if (els.panel.dataset.light !== light){ els.panel.dataset.light = light; els.status.textContent = texts().st; duckSay(); }
     const pct = S.dur && S.left != null ? (S.left / (S.dur * 1000)) * 100 : (S.phase === 'idle' ? 100 : 0);
     els.bar.style.width = pct.toFixed(1) + '%';
   }
@@ -145,6 +145,13 @@
     els.reset.disabled = S.phase === 'idle';
     els.settings.querySelectorAll('input,select,button').forEach(i => { if (!i.dataset.free) i.disabled = r; });
     els.panel.dataset.paused = String(!!S.paused);
+    duckSay();
+  }
+  function duckSay(){
+    if (!els || !els.duckTxt || !CT.duckTimer) return;
+    const D = CT.duckTimer;
+    const k = S.paused ? 'pause' : S.phase === 'shoot' && lightOf() === 'orange' ? 'warn' : (D[S.phase] ? S.phase : 'idle');
+    if (els.duckTxt.dataset.k !== k){ els.duckTxt.dataset.k = k; els.duckTxt.textContent = D[k]; }
   }
 
   /* ---------- Réglages ---------- */
@@ -239,10 +246,12 @@
     const panel = h('div', { class: 'tm-panel', 'data-light': 'off' }, full, lights, status, time, prog, sub,
       h('div', { class: 'tm-acts' }, main, next), h('div', { class: 'tm-acts' }, reset_, stop));
     const settings = settingsCard();
+    const duckTxt = h('p');
+    CT.duck(duckTxt, { small: true, cls: 'tm-duck', mood: 'calm' });
     root.append(h('h2', { text: 'Chrono de concours' }),
-      h('p', { class: 'lead', text: 'Entraînez-vous dans les conditions d’un concours : feux, sifflets, temps par volée et passages AB / CD.' }),
-      panel, settings, signalsCard());
-    els = { panel, status, time, sub, bar, main, next, stop, reset: reset_, settings };
+      CT.duck('Entraînez-vous dans les conditions d’un concours : feux, sifflets, temps par volée et passages AB / CD.', { cls: 'lead' }),
+      panel, duckTxt.parentNode.parentNode, settings, signalsCard());
+    els = { panel, status, time, sub, bar, main, next, stop, reset: reset_, settings, duckTxt };
     draw();
     if (running()) loop();
   }

@@ -382,7 +382,7 @@
     if (!['all', ...ALL].includes(state.style)) state.style = 'all';
     CT.clear(root);
     root.append(h('h2', { text: 'Manuel de l’arc' }),
-      h('p', { class: 'lead', text: 'Tous les réglages et accessoires, expliqués pour l’arc à poulies, l’arc classique et l’arc nu.' }));
+      CT.duck('Tous les réglages et accessoires, expliqués pour l’arc à poulies, l’arc classique et l’arc nu. Choisissez votre arc, je vous montre ce qui vous concerne.', { cls: 'lead' }));
 
     // sélecteur de type d'arc
     const row = h('div', { class: 'styles-row' });
@@ -463,7 +463,7 @@
       keys.forEach(k => { if (it.by[k]) by.append(h('div', { class: 'b ' + k }, badge(k), h('p', { text: it.by[k] }))); });
       if (by.childNodes.length) body.append(by);
     }
-    if (it.tip) body.append(h('div', { class: 'tip' }, h('b', { text: 'Astuce' }), it.tip));
+    if (it.tip) body.append(CT.duckTip(it.tip));
     if (it.warn) body.append(h('div', { class: 'warn' }, h('b', { text: 'Attention' }), it.warn));
     det.append(body);
     return det;

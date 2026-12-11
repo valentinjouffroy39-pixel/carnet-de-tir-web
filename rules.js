@@ -138,7 +138,7 @@
       ['poulies', 'recurve', 'barebow'].forEach(k => { if (it.by[k] && (style === 'all' || style === k)) by.append(h('div', { class: 'b ' + k }, h('span', { class: 'badge ' + k, text: CT.BOW_NAMES[k] }), h('p', { text: it.by[k] }))); });
       body.append(by);
     }
-    if (it.tip) body.append(h('div', { class: 'tip' }, h('b', { text: 'Astuce' }), it.tip));
+    if (it.tip) body.append(CT.duckTip(it.tip));
     if (it.warn) body.append(h('div', { class: 'warn' }, h('b', { text: 'Attention' }), it.warn));
     body.append(srcNode(it.src, it.ref));
     det.append(body);
@@ -162,19 +162,24 @@
       WA.forEach(it => rules.append(itemNode(it, style())));
       rules.append(h('p', { class: 'foot', text: 'FFTA : Règlements sportifs et arbitrage, version novembre 2026, applicable à la saison 2027. World Archery : Livre 3, version du 13 mars 2026. Les règlements évoluent chaque saison : vérifiez la version en vigueur avant une compétition.' }));
     }
-    const sw = h('div', { class: 'seg mode-switch', role: 'tablist', 'aria-label': 'Contenu du manuel' });
-    const b1 = h('button', { type: 'button', class: 'opt', role: 'tab', 'aria-selected': 'true', 'aria-pressed': 'true', text: 'Réglages et matériel' });
-    const b2 = h('button', { type: 'button', class: 'opt', role: 'tab', 'aria-selected': 'false', 'aria-pressed': 'false', text: 'Règlements' });
-    const set = r => {
-      manPart.hidden = r; rules.hidden = !r;
-      [[b1, !r], [b2, r]].forEach(([b, v]) => { b.setAttribute('aria-selected', String(v)); b.setAttribute('aria-pressed', String(v)); });
-      if (r) fillRules();
-      CT.pref.set('manualMode', r ? 'rules' : 'manual');
+    const arrows = h('div', { class: 'arrows-part', hidden: true });
+    const sw = h('div', { class: 'seg mode-switch three', role: 'tablist', 'aria-label': 'Contenu du manuel' });
+    const mk = t => h('button', { type: 'button', class: 'opt', role: 'tab', 'aria-selected': 'false', 'aria-pressed': 'false', text: t });
+    const b1 = mk('Réglages'), b2 = mk('Flèches'), b3 = mk('Règlements');
+    let filledArrows = false;
+    const set = m => {
+      if (!['manual', 'arrows', 'rules'].includes(m)) m = 'manual';
+      manPart.hidden = m !== 'manual'; arrows.hidden = m !== 'arrows'; rules.hidden = m !== 'rules';
+      [[b1, 'manual'], [b2, 'arrows'], [b3, 'rules']].forEach(([b, k]) => { b.setAttribute('aria-selected', String(k === m)); b.setAttribute('aria-pressed', String(k === m)); });
+      if (m === 'rules') fillRules();
+      if (m === 'arrows' && !filledArrows && CT.arrowsUI){ CT.arrowsUI.render(arrows); filledArrows = true; }
+      CT.pref.set('manualMode', m);
     };
-    b1.onclick = () => set(false); b2.onclick = () => set(true);
-    sw.append(b1, b2);
-    root.append(sw, manPart, rules);
-    if (CT.pref.get('manualMode', 'manual') === 'rules') set(true);
+    b1.onclick = () => set('manual'); b2.onclick = () => set('arrows'); b3.onclick = () => set('rules');
+    sw.append(b1, b2, b3);
+    root.append(sw, manPart, arrows, rules);
+    set(CT.pref.get('manualMode', 'manual'));
+    CT.rulesUI.setMode = set;
   }
 
   CT.rulesUI = { mount };

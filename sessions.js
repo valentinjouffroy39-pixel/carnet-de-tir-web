@@ -60,6 +60,7 @@
     const chrono = withShots.slice().reverse().slice(-14);
     const avgs = chrono.map(s => { const sh = CT.sessionShots(s); return sh.reduce((a, x) => a + x.s, 0) / sh.length; });
     syncBanners().forEach(b => wrap.append(b));
+    wrap.append(CT.duckHello(list, avgs.length ? avgs[avgs.length - 1] : null, avgs.length > 1 ? avgs[avgs.length - 2] : null));
     if (list.length){
       const last = withShots[0], lastAvg = avgs.length ? avgs[avgs.length - 1] : null;
       const totalArrows = list.reduce((a, s) => a + CT.sessionShots(s).length, 0);
@@ -72,10 +73,10 @@
     }
     wrap.append(h('button', { type: 'button', class: 'btn block', text: '+ Nouvelle séance', onclick: () => sessionForm() }));
     if (!list.length){
-      wrap.append(h('div', { class: 'empty' },
-        CT.svgFromString('<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#f7c92b"/><circle cx="60" cy="60" r="40" fill="#d9362f"/><circle cx="60" cy="60" r="27" fill="#2f7fd0"/><circle cx="60" cy="60" r="14" fill="#1c1c20"/><circle cx="60" cy="60" r="5" fill="#f4f4f1"/></svg>'),
-        h('p', { text: 'Aucune séance pour l’instant.' }),
-        h('p', { class: 'small', text: 'Créez une séance, photographiez votre blason, touchez chaque flèche : les points et le nuage de points se calculent tout seuls.' })));
+      wrap.append(h('div', { class: 'empty steps3' },
+        h('div', { class: 'st' }, h('span', { class: 'n', text: '1' }), h('span', { text: 'Créez une séance (blason, distance)' })),
+        h('div', { class: 'st' }, h('span', { class: 'n', text: '2' }), h('span', { text: 'Photographiez votre blason' })),
+        h('div', { class: 'st' }, h('span', { class: 'n', text: '3' }), h('span', { text: 'Touchez chaque flèche : je compte !' }))));
     } else {
       const ul = h('div', { class: 'sess-list' });
       list.forEach(s => {
@@ -139,7 +140,8 @@
     if (!st.np){
       card.append(h('div', { class: 'empty' },
         CT.svgFromString('<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg>'),
-        h('p', { text: s.photos.length ? 'Ouvrez une photo, calez la cible puis touchez vos flèches.' : 'Ajoutez la photo de votre blason pour tracer le nuage de points.' })));
+        ));
+      card.append(CT.duck(s.photos.length ? 'Ouvrez une photo, calez la cible puis touchez vos flèches : je trace le nuage de points.' : 'Ajoutez la photo de votre blason, je m’occupe du nuage de points.', { small: true }));
       return card;
     }
     const tg = (key, label, minN) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!opts[key]), text: label,
@@ -165,7 +167,7 @@
     const dl = h('dl', { class: 'stats' }, rows.map(r => h('div', null, h('dt', { text: r[0] }), h('dd', { text: r[1] }))));
     card.append(dl);
     const rd = CT.readGroup(st);
-    if (rd) card.append(h('div', { class: 'reading', text: rd }));
+    if (rd) card.append(CT.duckCheer(st, rd));
     return card;
   }
 

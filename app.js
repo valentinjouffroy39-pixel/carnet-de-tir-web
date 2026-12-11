@@ -1,10 +1,13 @@
-/* Démarrage : navigation par onglets (#seances, #manuel, #fleches, #chrono), thème, lancement du stockage */
+/* Démarrage : navigation par onglets (#seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
 (function(){
   const CT = window.CT;
-  const TABS = ['seances', 'manuel', 'fleches', 'chrono'];
+  const TABS = ['seances', 'chrono', 'manuel'];
+  const ALIAS = { fleches: ['manuel', 'arrows'], reglements: ['manuel', 'rules'], reglages: ['manuel', 'manual'] };
   let current = null;
 
   function show(name){
+    const al = ALIAS[name];
+    if (al){ name = al[0]; if (CT.rulesUI.setMode) CT.rulesUI.setMode(al[1]); }
     if (!TABS.includes(name)) name = 'seances';
     TABS.forEach(t => {
       const sec = document.getElementById('view-' + t); if (sec) sec.hidden = t !== name;
@@ -36,12 +39,17 @@
     root.setAttribute('data-theme', next); CT.pref.set('theme', next);
   });
 
+  // Hauteur de l'en-tête (pour coller la barre Réglages / Flèches / Règlements juste dessous)
+  const topEl = CT.$('.top');
+  const setTopH = () => root.style.setProperty('--top-h', topEl.offsetHeight + 'px');
+  setTopH(); window.addEventListener('resize', setTopH);
+  if (window.ResizeObserver) new ResizeObserver(setTopH).observe(topEl);
+
   CT.store.init();
   if (CT.watch) CT.watch.startAuto();
   CT.sessionsUI.render(true);
   CT.manualUI.render();
   CT.rulesUI.mount();
-  CT.arrowsUI.render();
   CT.timerUI.render();
   route();
 })();

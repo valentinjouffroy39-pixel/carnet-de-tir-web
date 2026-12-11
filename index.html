@@ -30,6 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
       <img src="logo-lacuzon.png" alt="Logo des Archers de Lacuzon" width="50" height="54" class="logo">
       <div><h1>Carnet de tir</h1><div class="club">Archers de Lacuzon · 1re Cie de Morez</div></div>
     </div>
+    <img src="canard.png" alt="" aria-hidden="true" class="top-duck" width="62" height="56">
     <button id="themeBtn" class="icon-btn" aria-label="Changer de thème clair/sombre" title="Thème">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
@@ -38,7 +39,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
   <main id="main">
     <section id="view-seances" class="view" aria-label="Séances"></section>
     <section id="view-manuel" class="view" aria-label="Manuel de l'arc" hidden></section>
-    <section id="view-fleches" class="view" aria-label="Choisir et monter ses flèches" hidden></section>
     <section id="view-chrono" class="view" aria-label="Chrono de concours" hidden></section>
   </main>
 
@@ -47,17 +47,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
       <span>Séances</span>
     </a>
-    <a href="#manuel" data-tab="manuel">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
-      <span>Manuel</span>
-    </a>
-    <a href="#fleches" data-tab="fleches">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 20 4"/><path d="M14 4h6v6"/><path d="M3 21l1.5-5.5M3 21l5.5-1.5"/></svg>
-      <span>Flèches</span>
-    </a>
     <a href="#chrono" data-tab="chrono">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5"/><path d="M9.5 3h5"/><path d="M12 3v3"/><path d="M18.5 6.5l1.5-1.5"/></svg>
       <span>Chrono</span>
+    </a>
+    <a href="#manuel" data-tab="manuel">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
+      <span>Manuel</span>
     </a>
   </nav>
 </div>
@@ -104,6 +100,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
 <noscript><p style="padding:16px">Cette appli a besoin de JavaScript.</p></noscript>
 
 <script src="util.js"></script>
+<script src="duck.js"></script>
 <script src="score.js"></script>
 <script src="store.js"></script>
 <script src="editor.js"></script>

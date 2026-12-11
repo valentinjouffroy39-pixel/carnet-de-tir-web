@@ -181,18 +181,18 @@
       if (by.childNodes.length) body.append(by);
     }
     if (it.node) body.append(it.node());
-    if (it.tip) body.append(h('div', { class: 'tip' }, h('b', { text: 'Astuce' }), it.tip));
+    if (it.tip) body.append(CT.duckTip(it.tip));
     if (it.warn) body.append(h('div', { class: 'warn' }, h('b', { text: 'Attention' }), it.warn));
     det.append(body);
     return det;
   }
 
-  function render(){
-    const root = CT.$('#view-fleches'); if (!root) return;
+  function render(target){
+    const root = target || CT.$('#view-fleches'); if (!root) return;
     let style = CT.pref.get('arrowStyle', 'recurve'); if (!ALL.includes(style)) style = 'recurve';
     CT.clear(root);
-    root.append(h('h2', { text: 'Choisir et monter ses flèches' }),
-      h('p', { class: 'lead', text: 'Les bonnes pièces, dans le bon ordre : tube, pointe, encoche, empennage, puis montage et réglage.' }));
+    if (!target) root.append(h('h2', { text: 'Choisir et monter ses flèches' }));
+    root.append(CT.duck('Choisir et monter ses flèches : les bonnes pièces, dans le bon ordre. Tube, pointe, encoche, empennage, puis montage et réglage.', { cls: 'lead' }));
 
     const quick = h('div', { class: 'card' });
     const chips = h('div', { class: 'chips' });
