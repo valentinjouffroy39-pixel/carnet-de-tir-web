@@ -382,7 +382,7 @@
     if (!['all', ...ALL].includes(state.style)) state.style = 'all';
     CT.clear(root);
     root.append(h('h2', { text: 'Manuel de l’arc' }),
-      CT.duck('Tous les réglages et accessoires, expliqués pour l’arc à poulies, l’arc classique et l’arc nu. Choisissez votre arc, je vous montre ce qui vous concerne.', { cls: 'lead' }));
+      CT.duck('Moi c’est Pioupiou ! Ici, tous les réglages et accessoires pour l’arc à poulies, l’arc classique et l’arc nu, le choix des flèches et les règlements. Choisissez votre arc, je vous montre ce qui vous concerne.', { cls: 'lead hello', title: 'Bienvenue, archer !' }));
 
     // sélecteur de type d'arc
     const row = h('div', { class: 'styles-row' });

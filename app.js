@@ -1,14 +1,14 @@
 /* Démarrage : navigation par onglets (#seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
 (function(){
   const CT = window.CT;
-  const TABS = ['seances', 'chrono', 'manuel'];
+  const TABS = ['manuel', 'seances', 'chrono'];
   const ALIAS = { fleches: ['manuel', 'arrows'], reglements: ['manuel', 'rules'], reglages: ['manuel', 'manual'] };
   let current = null;
 
   function show(name){
     const al = ALIAS[name];
     if (al){ name = al[0]; if (CT.rulesUI.setMode) CT.rulesUI.setMode(al[1]); }
-    if (!TABS.includes(name)) name = 'seances';
+    if (!TABS.includes(name)) name = 'manuel'; // page d'accueil : le Manuel
     TABS.forEach(t => {
       const sec = document.getElementById('view-' + t); if (sec) sec.hidden = t !== name;
     });
