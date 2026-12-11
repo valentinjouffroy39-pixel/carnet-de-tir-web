@@ -55,7 +55,7 @@
         <rect x="175" y="136" width="15" height="11" rx="2" fill="var(--blue)"/>
         <path d="M180 236L168 36" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
         <polygon points="167,20 162.5,38 172.5,37.5" fill="var(--ink)"/>
-        <polygon points="178.5,212 170,228 172,236 181,216" fill="var(--accent)" opacity=".85"/><polygon points="179,212 188,226 187,234 180.5,216" fill="var(--accent)" opacity=".55"/>
+        <path d="M179.4 230 L170.6 227 Q172.4 213 178 205 Z" fill="var(--accent)" opacity=".85"/><path d="M179.4 230 L188.4 225 Q185.4 212 178 205 Z" fill="var(--accent)" opacity=".55"/>
         <rect x="176" y="236" width="9" height="12" rx="2" fill="var(--gold)" stroke="var(--ink)"/>
         ${txt(186, 28, 'Plan de la corde', { a: 'start', c: 'var(--muted)', fs: 11 })}
         ${txt(160, 26, 'Pointe un peu à gauche', { a: 'end', fs: 11 })}
@@ -214,7 +214,7 @@
           ${txt(44, 70, 'Coq', { fs: 11, w: 700 })}${txt(151, 146, 'Poignée', { fs: 11 })}${txt(98, 20, 'Corde', { a: 'start', fs: 11, c: 'var(--accent)' })}
           <path d="M214 98H350" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
           <rect x="204" y="92" width="12" height="12" rx="2" fill="var(--gold)" stroke="var(--ink)"/>
-          <polygon points="246,94 280,94 296,70 266,70" fill="var(--accent)" opacity=".85"/>
+          <path d="M246 95 L248 70 C262 67 282 81 298 95 Z" fill="var(--accent)" opacity=".85"/>
           ${dimH(210, 246, 124, 'mk-em')}${txt(228, 142, '≈ 2 cm', { fs: 11 })}
           ${txt(282, 60, 'Empennage', { fs: 11 })}${txt(200, 84, 'Encoche', { fs: 11, a: 'start' })}</svg>`;
       })() }

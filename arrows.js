@@ -11,9 +11,8 @@
     <rect x="292" y="58" width="24" height="7" fill="var(--muted)" opacity=".55"/>
     <polygon points="316,57 352,61.5 316,66" fill="var(--ink)"/>
     <path d="M44 58 L26 54 L26 69 L44 65 Z" fill="var(--gold)"/>
-    <polygon points="62,58 78,58 98,38 82,38" fill="var(--accent)" opacity=".9"/>
-    <polygon points="62,65 78,65 98,85 82,85" fill="var(--accent)" opacity=".9"/>
-    <polygon points="82,58 98,58 118,43 102,43" fill="var(--accent)" opacity=".55"/>
+    <path d="M62 58 L64 38 C76 36 94 46 108 58 Z" fill="var(--accent)" opacity=".9"/>
+    <path d="M62 65 L64 85 C76 87 94 77 108 65 Z" fill="var(--accent)" opacity=".9"/>
   </g>
   <g font-family="Barlow,sans-serif" font-size="12" fill="var(--ink)" font-weight="600" text-anchor="middle">
     <text x="26" y="42">Encoche</text><text x="90" y="30">Empennage</text><text x="190" y="46">Tube (fût)</text>
