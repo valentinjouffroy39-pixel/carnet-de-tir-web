@@ -124,6 +124,7 @@
 
     wrap.append(plotCard(s, sh, st));
     wrap.append(photosCard(s));
+    wrap.append(manualCard(s));
     if (CT.watch) wrap.append(CT.watch.card(s, () => render(true)));
 
     const ta = h('textarea', { id: 'noteBox', maxlength: 5000, placeholder: 'Ex. : vent de face, nouveau réglage du berger, sensations…' });
@@ -142,7 +143,7 @@
       card.append(h('div', { class: 'empty' },
         CT.svgFromString('<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg>'),
         ));
-      card.append(CT.duck(s.photos.length ? 'Ouvrez une photo, calez la cible puis touchez vos flèches : je trace le nuage de points.' : 'Ajoutez la photo de votre blason, je m’occupe du nuage de points.', { small: true }));
+      card.append(CT.duck((s.manual || []).length && !s.photos.length ? 'Les flèches saisies à la main n’ont pas de position : ajoutez une photo du blason pour voir le nuage de points.' : s.photos.length ? 'Ouvrez une photo, calez la cible puis touchez vos flèches : je trace le nuage de points.' : 'Ajoutez la photo de votre blason, je m’occupe du nuage de points.', { small: true }));
       return card;
     }
     const tg = (key, label, minN) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!opts[key]), text: label,
@@ -170,6 +171,66 @@
     const rd = CT.readGroup(st);
     if (rd) card.append(CT.duckCheer(st, rd));
     return card;
+  }
+
+  /* ---------- Saisie des flèches à la main (sans photo) ---------- */
+  const mLab = a => a.x === 2 ? '10++' : a.x === 1 ? '10+' : a.s === 0 ? 'M' : String(a.s);
+  function manualCard(s){
+    const card = h('div', { class: 'card' }, h('h3', { text: 'Saisie à la main' }));
+    const man = s.manual || [];
+    if (!man.length) card.append(h('p', { class: 'muted small', text: 'Pas de photo ? Entrez la valeur de chaque flèche, volée par volée. Ces flèches comptent dans le total et la moyenne, mais pas dans le nuage de points (leur position n’est pas connue).' }));
+    else {
+      const list = h('div', { class: 'mvols' });
+      man.forEach((v, i) => list.append(h('div', { class: 'mvol' },
+        h('span', { class: 'n muted small', text: 'V' + (i + 1) }),
+        h('span', { class: 'as' }, v.a.map(a => h('span', { class: 'dslot sm on v' + a.s, text: mLab(a) }))),
+        h('span', { class: 'num t', text: String(v.a.reduce((t, a) => t + a.s, 0)) }),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Supprimer la volée ' + (i + 1), text: '×', onclick: async () => {
+          if (!(await CT.confirm('Supprimer la volée ' + (i + 1) + ' ?', v.a.map(mLab).join(' · '), 'Supprimer', true))) return;
+          const cur = S.get(s.id); if (!cur || !cur.manual) return;
+          cur.manual.splice(i, 1); if (!cur.manual.length) delete cur.manual; S.persist(cur);
+        } }))));
+      const tot = man.reduce((t, v) => t + v.a.reduce((u, a) => u + a.s, 0), 0), n = man.reduce((t, v) => t + v.a.length, 0);
+      card.append(list, h('p', { class: 'muted small', text: man.length + (man.length > 1 ? ' volées · ' : ' volée · ') + n + ' flèches · ' + tot + ' points' }));
+    }
+    card.append(h('button', { type: 'button', class: 'btn block', style: { marginTop: '8px' }, text: '+ Ajouter une volée', onclick: () => manualSheet(s.id) }));
+    return card;
+  }
+  function manualSheet(id){
+    const sess0 = S.get(id); if (!sess0) return;
+    const n = sess0.face.zones;
+    const PAD = [['10++', 10, 2], ['10+', 10, 1], ['10', 10, 0]];
+    for (let v = 9; v >= 11 - n; v--) PAD.push([String(v), v, 0]);
+    PAD.push(['M', 0, 0]);
+    let per = CT.pref.get('manPer', 3), buf = [], sheet = null, added = 0;
+    const perBar = h('div', { class: 'chips', style: { marginBottom: '10px' } });
+    const slots = h('div', { class: 'dbuf' }), pad = h('div', { class: 'dpad' });
+    const ok = h('button', { type: 'button', class: 'btn block' }), more = h('button', { type: 'button', class: 'btn ghost block', style: { marginTop: '8px' } });
+    const info = h('p', { class: 'muted small', style: { margin: '8px 0 0' } });
+    function paint(){
+      CT.clear(perBar); CT.clear(slots); CT.clear(pad);
+      perBar.append(h('span', { class: 'muted small', text: 'Flèches par volée :' }));
+      [1, 2, 3, 4, 5, 6].forEach(k => perBar.append(h('button', { type: 'button', class: 'chip', 'aria-pressed': String(k === per), text: String(k),
+        onclick: () => { per = k; CT.pref.set('manPer', k); buf = buf.slice(0, k); paint(); } })));
+      for (let i = 0; i < per; i++){ const a = buf[i]; slots.append(h('span', { class: 'dslot' + (a ? ' on v' + a.s : ''), text: a ? mLab(a) : '·' })); }
+      slots.append(h('span', { class: 'dtot num', text: buf.length ? String(buf.reduce((t, a) => t + a.s, 0)) : '' }));
+      PAD.forEach(([t, v, x]) => pad.append(h('button', { type: 'button', class: 'btn soft dkey v' + v, text: t, disabled: buf.length >= per,
+        onclick: () => { buf.push({ s: v, x }); buf.sort((a, b) => b.s - a.s || b.x - a.x); paint(); } })));
+      ok.textContent = buf.length === per ? 'Enregistrer la volée et continuer' : 'Entrez ' + (per - buf.length) + ' flèche' + (per - buf.length > 1 ? 's' : '');
+      ok.disabled = buf.length !== per;
+      more.textContent = buf.length ? '↶ Retirer la dernière flèche' : 'Terminer';
+      info.textContent = added ? added + (added > 1 ? ' volées ajoutées.' : ' volée ajoutée.') : 'Les flèches sont rangées de la plus forte à la plus faible, comme sur une feuille de marque.';
+    }
+    ok.onclick = () => {
+      if (buf.length !== per) return;
+      const cur = S.get(id); if (!cur) return;
+      (cur.manual = cur.manual || []).push({ a: buf.slice(), at: Date.now() });
+      S.persist(cur); added++; buf = []; paint();
+      CT.toast('Volée ' + cur.manual.length + ' enregistrée');
+    };
+    more.onclick = () => { if (buf.length){ buf.pop(); paint(); } else sheet.close(true); };
+    paint();
+    sheet = CT.sheet({ title: 'Ajouter des flèches à la main', body: h('div', null, perBar, slots, pad, h('div', { style: { marginTop: '12px' } }, ok, more), info) });
   }
 
   function photosCard(s){

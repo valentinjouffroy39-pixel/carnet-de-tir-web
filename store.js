@@ -55,6 +55,13 @@
       photos: (Array.isArray(o.photos) ? o.photos : []).slice(0, 40).map(normPhoto),
       updatedAt: fin(o.updatedAt, 0), createdAt: fin(o.createdAt, fin(o.updatedAt, 0))
     };
+    // volées saisies à la main (sans photo)
+    if (Array.isArray(o.manual)){
+      const man = o.manual.slice(0, 300).map(v => (Array.isArray(v && v.a) ? v.a : []).slice(0, 12)
+        .filter(a => a && isFinite(a.s) && a.s >= 0 && a.s <= 10).map(a => ({ s: Math.round(+a.s), x: a.s == 10 && (a.x === 1 || a.x === 2) ? a.x : 0 })))
+        .map((a, i) => ({ a, at: fin(o.manual[i].at, 0) })).filter(v => v.a.length);
+      if (man.length) sess.manual = man;
+    }
     if (o.watch && CT.watch){ const w = CT.watch.norm(o.watch); if (w) sess.watch = w; }
     sess.photos.forEach(ph => { if (ph.points.length) CT.recomputePhoto(ph, face); });
     return sess;

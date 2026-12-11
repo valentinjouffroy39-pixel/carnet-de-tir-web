@@ -118,6 +118,7 @@
   CT.sessionShots = function(sess){
     const out = [];
     (sess.photos || []).forEach((ph, i) => (ph.shots || []).forEach(sh => out.push(Object.assign({ p: i }, sh))));
+    (sess.manual || []).forEach((v, i) => v.a.forEach(a => out.push({ s: a.s, x: a.x || 0, m: a.s === 0 ? 1 : 0, man: i + 1 })));
     return out;
   };
   CT.shotLabel = sh => sh.x === 2 ? '10++' : sh.x ? '10+' : (sh.s === 0 ? 'M' : String(sh.s));
@@ -274,6 +275,8 @@
         se.name, se.date, ph.label || ('Photo ' + (pi + 1)), i + 1, sh.s, sh.x === 2 ? '10++' : sh.x ? '10+' : '', sh.k != null ? sh.k + 1 : '',
         sh.u != null ? (sh.u * R).toFixed(2).replace('.', ',') : '', sh.v != null ? (-sh.v * R).toFixed(2).replace('.', ',') : ''
       ])));
+      (se.manual || []).forEach((v, vi) => v.a.forEach((a, i) => rows.push([se.name, se.date, 'Volée ' + (vi + 1) + ' (saisie à la main)', i + 1, a.s,
+        a.x === 2 ? '10++' : a.x ? '10+' : '', '', '', ''])));
     });
     return rows.map(r => r.map(esc).join(';')).join('\n');
   };

@@ -486,3 +486,13 @@ details.item[open]>summary{background:var(--y-tint)}
 .dok{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-top:12px}
 .dboard tr.on th,.dboard tr.on td{background:var(--y-soft)}
 .dboard td{text-align:center}
+
+/* Saisie à la main */
+.mvols{display:grid;gap:6px;margin:4px 0}
+.mvol{display:grid;grid-template-columns:30px 1fr auto 36px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.mvol .as{display:flex;gap:5px;flex-wrap:wrap}
+.mvol .t{font-size:1.35rem;text-align:right}
+.mvol .icon-btn{width:34px;height:34px;font-size:1.1rem}
+.dslot.sm{width:36px;height:36px;font-size:.95rem}
+.sheet .dslot{width:44px;height:44px;font-size:1.05rem}
+.dbuf{flex-wrap:wrap}
