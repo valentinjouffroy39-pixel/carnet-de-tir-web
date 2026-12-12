@@ -1,5 +1,5 @@
-// Cache hors ligne du Carnet de tir (version e96200d37f)
-const CACHE = 'carnet-tir-e96200d37f';
+// Cache hors ligne du Carnet de tir (version c6763c25a2)
+const CACHE = 'carnet-tir-c6763c25a2';
 const FILES = [
   './',
   './app.js',
@@ -39,6 +39,7 @@ const FILES = [
   './styles.css',
   './timer.js',
   './util.js',
+  './videos.js',
   './watch.js'
 ];
 self.addEventListener('install', e => {

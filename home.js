@@ -9,6 +9,7 @@
     reglages: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
     fleches: '<path d="M3 21 20 4"/><path d="M14 4h6v6"/><path d="M3 21l1.5-5.5M3 21l5.5-1.5"/>',
     regles: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/>',
+    videos: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
     defis: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
     messages: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'
   };
@@ -61,7 +62,8 @@
       tile('chrono', 'Chrono', 'Feux et sifflets de concours', () => go('chrono')),
       tile('reglages', 'Réglages', 'Arc à poulies, classique, nu', () => go('reglages')),
       tile('fleches', 'Flèches', 'Choisir et monter', () => go('fleches')),
-      tile('regles', 'Règlements', 'FFTA 2027 et World Archery', () => go('reglements')));
+      tile('regles', 'Règlements', 'FFTA 2027 et World Archery', () => go('reglements')),
+      tile('videos', 'Vidéos', 'Les tutos de Docteur Bow', () => go('videos')));
     if (document.getElementById('view-messages')) grid.append(tile('messages', 'Messages', 'Le salon du club', () => go('messages')));
     root.append(h('h3', { class: 'hhead', text: 'Où va-t-on ?' }), grid);
 
