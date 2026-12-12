@@ -511,3 +511,5 @@ details.item[open]>summary{background:var(--y-tint)}
 .vtheme{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;min-height:52px;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem}
 .vtheme .vi{font-size:1.25rem}
 .man-videos{margin:-4px 0 12px}
+.vjump{margin:2px 0 4px}
+.vjump .chip{font-weight:700}
