@@ -513,3 +513,24 @@ details.item[open]>summary{background:var(--y-tint)}
 .man-videos{margin:-4px 0 12px}
 .vjump{margin:2px 0 4px}
 .vjump .chip{font-weight:700}
+
+/* ---------- Mes arcs ---------- */
+.blist{display:grid;gap:10px}
+.bcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit}
+.bcard .bi{flex:none;width:46px;height:46px;border-radius:50%;background:var(--y-soft);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.bcard .bt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.bcard .bt b{font-size:1.05rem}
+.bcard .chev{font-size:1.6rem;color:var(--muted)}
+.bsec summary{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bsec summary .t{font-weight:700}
+.bfields{display:grid;gap:10px}
+.bfield{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
+.bfield input,.bhausses input,.bsec textarea,.card textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}
+.bhausses{display:grid;gap:6px}
+.bhrow{display:grid;grid-template-columns:64px 1fr 1fr 36px;gap:6px;align-items:center}
+.bhrow.head span{font-size:.78rem;color:var(--muted);font-weight:700}
+.bhrow .icon-btn,.bjrow .icon-btn{width:34px;height:34px}
+.bjournal{display:grid;gap:6px;margin-top:10px}
+.bjrow{display:grid;grid-template-columns:78px 1fr 36px;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.bstatus{text-align:center;margin-top:8px}
+.btn.danger{background:var(--r-soft);color:var(--brand-r);border:1.5px solid var(--brand-r)}

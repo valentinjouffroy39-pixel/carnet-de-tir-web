@@ -99,6 +99,7 @@
   /* ---------- Détail ---------- */
   function pillsFor(s){
     const f = s.face, ps = [CT.fmtDate(s.date), CT.faceLabel(f)];
+    const bn = s.bowId && CT.arcName ? CT.arcName(s.bowId) : null; if (bn) ps.splice(1, 0, '🏹 ' + bn);
     if (CT.faceSpots(f) === 3) ps.push('3 spots superposés dans le nuage');
     if (f.zones !== 10) ps.push('zones 10 à ' + (11 - f.zones));
     if (f.compound) ps.push('poulies salle : 10 intérieur');
@@ -315,6 +316,11 @@
     zones.value = String(f.zones);
     const comp = h('input', { type: 'checkbox' }); comp.checked = !!f.compound;
     const arrow = h('input', { type: 'number', inputmode: 'decimal', step: '0.1', min: '0', max: '12', value: String(f.arrowMm) });
+    const arcs = CT.arcsList ? CT.arcsList() : [];
+    const bow = h('select', null, h('option', { value: '', text: 'Non précisé' }), arcs.map(b => h('option', { value: b.id, text: b.nom })));
+    bow.value = existing && existing.bowId && arcs.some(b => b.id === existing.bowId) ? existing.bowId : (!existing && arcs.length === 1 ? arcs[0].id : '');
+    bow.onchange = () => { const b = arcs.find(x => x.id === bow.value), dm = b && b.v && parseFloat(String(b.v.diamFl || '').replace(',', '.')); if (dm > 0 && dm < 12) arrow.value = String(dm); };
+    if (!existing && bow.value) bow.onchange();
     const sync = () => {
       const p = CT.presetById(pre.value), custom = pre.value === 'cus';
       if (!custom){ diam.value = String(p.diamCm); zones.value = String(p.zones); }
@@ -325,6 +331,7 @@
     const body = h('div', null,
       h('div', { class: 'field' }, h('label', { text: 'Nom de la séance' }), name),
       h('div', { class: 'field' }, h('label', { text: 'Date' }), dt),
+      arcs.length ? h('div', { class: 'field' }, h('label', { text: 'Arc utilisé' }), bow) : null,
       h('div', { class: 'field' }, h('label', { text: 'Blason' }), pre),
       h('div', { class: 'row2' },
         h('div', { class: 'field' }, h('label', { text: 'Diamètre compté (cm)' }), diam),
@@ -342,9 +349,9 @@
           const nm = name.value.trim() || 'Séance du ' + CT.fmtDate(dt.value || CT.todayISO()), d = dt.value || CT.todayISO();
           if (existing){
             const cur = S.get(existing.id); if (!cur) return;
-            cur.name = nm; cur.date = d; cur.face = face; CT.recomputeSession(cur); S.persist(cur);
+            cur.name = nm; cur.date = d; cur.face = face; if (bow.value) cur.bowId = bow.value; else delete cur.bowId; CT.recomputeSession(cur); S.persist(cur);
           } else {
-            const ns = S.create({ name: nm, date: d, face }); goDetail(ns.id);
+            const ns = S.create({ name: nm, date: d, face }); if (bow.value){ ns.bowId = bow.value; S.persist(ns); } goDetail(ns.id);
           }
         } }
       ]

@@ -62,6 +62,7 @@
         .map((a, i) => ({ a, at: fin(o.manual[i].at, 0) })).filter(v => v.a.length);
       if (man.length) sess.manual = man;
     }
+    if (o.bowId) sess.bowId = String(o.bowId).replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 60);
     if (o.watch && CT.watch){ const w = CT.watch.norm(o.watch); if (w) sess.watch = w; }
     sess.photos.forEach(ph => { if (ph.points.length) CT.recomputePhoto(ph, face); });
     return sess;
