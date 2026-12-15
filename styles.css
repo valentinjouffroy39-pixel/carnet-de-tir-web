@@ -534,3 +534,16 @@ details.item[open]>summary{background:var(--y-tint)}
 .bjrow{display:grid;grid-template-columns:78px 1fr 36px;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .bstatus{text-align:center;margin-top:8px}
 .btn.danger{background:var(--r-soft);color:var(--brand-r);border:1.5px solid var(--brand-r)}
+
+/* Mes arcs : bloc viseur mis en avant */
+.bvis{background:linear-gradient(160deg,var(--y-soft),var(--surface) 80%);border:2.5px solid var(--brand-y);border-radius:22px;padding:14px;margin:4px 0 16px;box-shadow:0 3px 0 var(--brand-k),var(--shadow)}
+.bvis-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.bvis-h b{display:block;font-family:var(--fd);font-weight:400;font-size:1.6rem;letter-spacing:.03em;line-height:1}
+.bvis-h .small{color:var(--muted)}
+.bvis-i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--brand-k);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 0 3px var(--brand-y)}
+.bvis .bhrow{grid-template-columns:70px 1fr 1fr 36px}
+.bvis .bhrow .bd{font-family:var(--fd);font-weight:400;font-size:1.45rem;background:var(--brand-y);color:var(--brand-k);border-radius:12px;text-align:center;padding:6px 0}
+.bvis .bhrow input{font-size:1.15rem;font-weight:700;text-align:center;border-color:var(--brand-k)}
+.bvis-empty{margin:0;color:var(--muted)}
+.bmarks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 1px}
+.bmark{font-size:.78rem;font-weight:700;background:var(--brand-y);color:var(--brand-k);border-radius:999px;padding:2px 8px}

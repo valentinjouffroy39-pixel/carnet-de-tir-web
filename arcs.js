@@ -6,6 +6,17 @@
   const TYPE_ICON = { classique: '🏹', poulies: '⚙️', nu: '🪵' };
 
   /* Champs : [clé, libellé, type d'arc (tous si absent), unité ou indication, saisie] */
+  // Réglages du viseur : mis en avant en tête de fiche
+  const VISEUR = [
+    ['viseur', 'Viseur (modèle)', ['classique', 'poulies'], 'ex. Shibuya Ultima RC'],
+    ['extension', 'Extension du viseur', ['classique', 'poulies'], 'cm ou n° de trou'],
+    ['oeilleton', 'Œilleton / pin (modèle, couleur)', ['classique'], 'ex. rond 4 mm, fibre rouge'],
+    ['scope', 'Scope / lentille / point', ['poulies'], 'ex. 0,4x, point 0,5 mm'],
+    ['niveau', 'Niveau (bulle)', ['poulies'], 'réglé oui / non'],
+    ['visLateral', 'Réglage latéral de base', ['classique', 'poulies'], 'repère ou graduation'],
+    ['facewalk', 'Face walking / string walking', ['nu'], 'repères sur la palette'],
+    ['visNote', 'Remarque', null, 'ex. réglé avec flèches neuves, vent nul']
+  ];
   const SECTIONS = [
     { t: 'L’arc', f: [
       ['poignee', 'Poignée (marque, modèle)', null, 'ex. Hoyt Xceed'],
@@ -41,12 +52,7 @@
       ['clicker', 'Clicker (position)', ['classique'], 'mm depuis le dos de la poignée'],
       ['centreshot', 'Centre-shot / alignement', null, '']
     ] },
-    { t: 'Visée et stabilisation', f: [
-      ['viseur', 'Viseur (modèle)', ['classique', 'poulies'], ''],
-      ['extension', 'Extension du viseur', ['classique', 'poulies'], 'cm ou trou'],
-      ['scope', 'Scope / lentille / point', ['poulies'], 'ex. 0,4x, point 0,5 mm'],
-      ['niveau', 'Niveau (bulle)', ['poulies'], 'réglé oui / non'],
-      ['facewalk', 'Face walking / string walking', ['nu'], 'repères sur la palette'],
+    { t: 'Stabilisation', f: [
       ['stabCentrale', 'Stabilisation centrale', null, 'longueur, poids'],
       ['stabLat', 'Latérales et V-bar', null, 'longueur, angle, poids'],
       ['poidsArc', 'Poids total de l’arc', null, 'g', 'num']
@@ -67,6 +73,7 @@
     ] }
   ];
   const visible = (fd, type) => !fd[2] || fd[2].includes(type);
+  const sortH = arr => (arr || []).slice().sort((x, y) => x.d - y.d);
 
   const load = () => { const a = CT.pref.get(KEY, []); return Array.isArray(a) ? a : []; };
   const save = arr => CT.pref.set(KEY, arr);
@@ -91,13 +98,18 @@
 
   function textOf(b){
     const v = b.v || {}, lines = ['🏹 ' + b.nom + ' (' + TYPES[b.type] + ')'];
+    const vis = VISEUR.filter(fd => visible(fd, b.type) && v[fd[0]]);
+    if (vis.length || (b.hausses || []).length){
+      lines.push('', '🎯 ' + (b.type === 'nu' ? 'VISÉE ET REPÈRES' : 'VISEUR'));
+      vis.forEach(fd => lines.push(fd[1] + ' : ' + v[fd[0]]));
+      sortH(b.hausses).forEach(r => lines.push(r.d + ' m : ' + (r.v || '–') + (r.h ? ' / latéral ' + r.h : '')));
+    }
     SECTIONS.forEach(sec => {
       const fs = sec.f.filter(fd => visible(fd, b.type) && v[fd[0]]);
       if (!fs.length) return;
       lines.push('', '— ' + sec.t);
       fs.forEach(fd => lines.push(fd[1] + ' : ' + v[fd[0]] + (fd[4] === 'num' && fd[3] && !/^ex\./.test(fd[3]) ? ' ' + fd[3].split(' ')[0] : '')));
     });
-    if ((b.hausses || []).length){ lines.push('', '— Hausses du viseur'); b.hausses.forEach(r => lines.push(r.d + ' m : ' + (r.v || '–') + (r.h ? ' / ' + r.h : ''))); }
     if (b.notes) lines.push('', '— Notes', b.notes);
     lines.push('', 'Carnet de tir · Archers de Lacuzon');
     return lines.join('\n');
@@ -109,11 +121,12 @@
     const arr = load();
     root.append(CT.duck(arr.length
       ? 'Notez ici tous les réglages de vos arcs. Après chaque changement, ajoutez une ligne au journal : vous saurez toujours revenir en arrière.'
-      : 'Notez les réglages de chacun de vos arcs : band, tiller, berger, viseur, flèches… Ainsi, si quelque chose bouge, vous retrouvez vos réglages d’origine en un instant.', { cls: 'lead' }));
+      : 'Notez les réglages de chacun de vos arcs, à commencer par le plus important : les hausses du viseur pour chaque distance. Band, tiller, berger, flèches… tout y est, pour retrouver vos réglages d’origine en un instant.', { cls: 'lead' }));
     const list = h('div', { class: 'blist' });
     arr.forEach(b => list.append(h('button', { type: 'button', class: 'bcard', onclick: () => { openId = b.id; render(); window.scrollTo(0, 0); } },
       h('span', { class: 'bi', 'aria-hidden': 'true', text: TYPE_ICON[b.type] || '🏹' }),
       h('span', { class: 'bt' }, h('b', { text: b.nom }), h('span', { class: 'muted small', text: TYPES[b.type] + (summary(b) ? ' · ' + summary(b) : '') }),
+        sortH(b.hausses).filter(r => r.v).length ? h('span', { class: 'bmarks' }, sortH(b.hausses).filter(r => r.v).slice(0, 4).map(r => h('span', { class: 'bmark', text: '🎯 ' + r.d + ' m : ' + r.v }))) : null,
         h('span', { class: 'muted small', text: 'Modifié le ' + new Date(b.updatedAt || Date.now()).toLocaleDateString('fr-FR') })),
       h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }))));
     root.append(list);
@@ -159,11 +172,54 @@
     }
     flushArcs = flush;
 
+    /* ---- Bloc viseur, mis en avant ---- */
+    {
+      const nu = b.type === 'nu';
+      const box = h('section', { class: 'bvis' });
+      box.append(h('div', { class: 'bvis-h' }, h('span', { class: 'bvis-i', 'aria-hidden': 'true', text: '🎯' }),
+        h('div', null, h('b', { text: nu ? 'Visée et repères' : 'Réglages du viseur' }), h('span', { class: 'small', text: 'Le réglage le plus important : notez-le après chaque changement.' }))));
+      // tableau des hausses
+      const tbl = h('div', { class: 'bhausses' });
+      const paint = () => {
+        CT.clear(tbl);
+        const cur = load().find(x => x.id === b.id) || b, rows = sortH(cur.hausses);
+        if (!rows.length){ tbl.append(h('p', { class: 'small bvis-empty', text: 'Ajoutez vos distances ci-dessous, puis notez la hausse trouvée pour chacune.' })); return; }
+        tbl.append(h('div', { class: 'bhrow head' }, h('span', { text: 'Distance' }), h('span', { text: nu ? 'Repère (crawl)' : 'Hauteur' }), h('span', { text: nu ? 'Point visé' : 'Latéral' }), h('span')));
+        rows.forEach(r => {
+          const mk = (k, ph) => { const i = h('input', { type: 'text', inputmode: 'decimal', value: r[k] || '', placeholder: ph, maxlength: 20, 'aria-label': (k === 'v' ? (nu ? 'Repère' : 'Hauteur') : (nu ? 'Point visé' : 'Latéral')) + ' à ' + r.d + ' m' });
+            i.addEventListener('change', () => update(b.id, x => { const rr = x.hausses.find(z => z.id === r.id); if (rr) rr[k] = i.value.trim(); }));
+            i.addEventListener('blur', () => update(b.id, x => { const rr = x.hausses.find(z => z.id === r.id); if (rr) rr[k] = i.value.trim(); }));
+            return i; };
+          tbl.append(h('div', { class: 'bhrow' }, h('b', { class: 'bd', text: r.d + ' m' }), mk('v', '–'), mk('h', '–'),
+            h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Supprimer ' + r.d + ' m', text: '×', onclick: () => { update(b.id, x => { x.hausses = x.hausses.filter(z => z.id !== r.id); }); paint(); } })));
+        });
+      };
+      paint();
+      function addDist(d){
+        d = Math.round(+d); if (!d || d < 1 || d > 100) return;
+        update(b.id, x => { x.hausses = x.hausses || []; if (!x.hausses.some(z => z.d === d)) x.hausses.push({ id: CT.uid(), d, v: '', h: '' }); });
+        paint();
+      }
+      const dist = h('input', { type: 'number', inputmode: 'numeric', min: '1', max: '100', placeholder: 'Autre distance (m)', 'aria-label': 'Autre distance en mètres' });
+      box.append(tbl,
+        h('div', { class: 'chips', style: { margin: '10px 0 6px' } }, [18, 20, 25, 30, 40, 50, 60, 70].map(d => h('button', { type: 'button', class: 'chip', text: '+ ' + d + ' m', onclick: () => addDist(d) }))),
+        h('div', { class: 'row2' }, dist, h('button', { type: 'button', class: 'btn ghost', text: 'Ajouter', onclick: () => { addDist(dist.value); dist.value = ''; } })));
+      // champs du viseur
+      const fs = VISEUR.filter(fd => visible(fd, b.type));
+      const body = h('div', { class: 'bfields', style: { marginTop: '14px' } });
+      fs.forEach(([k, lab, , hint]) => {
+        const inp = h('input', { type: 'text', maxlength: 120, value: (b.v || {})[k] || '', placeholder: hint || '', 'aria-label': lab });
+        inp.addEventListener('input', () => saveField(k, inp.value.trim()));
+        body.append(h('label', { class: 'bfield' }, h('span', { text: lab }), inp));
+      });
+      box.append(body);
+      root.append(box);
+    }
+
     SECTIONS.forEach((sec, si) => {
       const fs = sec.f.filter(fd => visible(fd, b.type)); if (!fs.length) return;
       const filled = fs.filter(fd => (b.v || {})[fd[0]]).length;
       const det = h('details', { class: 'item bsec' });
-      if (si === 0) det.open = true;
       det.append(h('summary', null, h('span', { class: 't', text: sec.t }), h('span', { class: 'muted small', text: filled + ' / ' + fs.length })));
       const body = h('div', { class: 'body bfields' });
       fs.forEach(([k, lab, , hint, kind]) => {
@@ -173,34 +229,6 @@
       });
       det.append(body); root.append(det);
     });
-
-    // Hausses du viseur
-    if (b.type !== 'nu' || true){
-      const det = h('details', { class: 'item bsec' });
-      det.append(h('summary', null, h('span', { class: 't', text: b.type === 'nu' ? 'Repères par distance' : 'Hausses du viseur' }), h('span', { class: 'muted small', text: String((b.hausses || []).length) })));
-      const body = h('div', { class: 'body' });
-      const tbl = h('div', { class: 'bhausses' });
-      const paint = () => {
-        CT.clear(tbl);
-        tbl.append(h('div', { class: 'bhrow head' }, h('span', { text: 'Distance' }), h('span', { text: b.type === 'nu' ? 'Repère (crawl)' : 'Hauteur' }), h('span', { text: b.type === 'nu' ? 'Visée' : 'Latéral' }), h('span')));
-        const cur = load().find(x => x.id === b.id) || b;
-        (cur.hausses || []).slice().sort((x, y) => x.d - y.d).forEach(r => {
-          const mk = (k, ph) => { const i = h('input', { type: 'text', inputmode: 'decimal', value: r[k] || '', placeholder: ph, maxlength: 20 }); i.addEventListener('change', () => update(b.id, x => { const rr = x.hausses.find(z => z.id === r.id); if (rr) rr[k] = i.value.trim(); })); return i; };
-          tbl.append(h('div', { class: 'bhrow' }, h('b', { text: r.d + ' m' }), mk('v', '–'), mk('h', '–'),
-            h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Supprimer ' + r.d + ' m', text: '×', onclick: () => { update(b.id, x => { x.hausses = x.hausses.filter(z => z.id !== r.id); }); paint(); } })));
-        });
-      };
-      paint();
-      const dist = h('input', { type: 'number', inputmode: 'numeric', min: '1', max: '100', placeholder: 'm' });
-      const quick = h('div', { class: 'chips', style: { margin: '8px 0' } }, [18, 20, 25, 30, 40, 50, 60, 70].map(d => h('button', { type: 'button', class: 'chip', text: d + ' m', onclick: () => addDist(d) })));
-      function addDist(d){
-        d = Math.round(+d); if (!d || d < 1 || d > 100) return;
-        update(b.id, x => { x.hausses = x.hausses || []; if (!x.hausses.some(z => z.d === d)) x.hausses.push({ id: CT.uid(), d, v: '', h: '' }); });
-        paint();
-      }
-      body.append(tbl, quick, h('div', { class: 'row2' }, dist, h('button', { type: 'button', class: 'btn ghost', text: 'Ajouter', onclick: () => { addDist(dist.value); dist.value = ''; } })));
-      det.append(body); root.append(det);
-    }
 
     // Journal des réglages
     {

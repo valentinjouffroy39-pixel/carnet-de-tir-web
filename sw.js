@@ -1,5 +1,5 @@
-// Cache hors ligne du Carnet de tir (version 733f6be002)
-const CACHE = 'carnet-tir-733f6be002';
+// Cache hors ligne du Carnet de tir (version 5fe7eb6855)
+const CACHE = 'carnet-tir-5fe7eb6855';
 const FILES = [
   './',
   './app.js',
