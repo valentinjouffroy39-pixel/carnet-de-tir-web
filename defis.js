@@ -7,8 +7,8 @@
 
   /* ---------- Les jeux ---------- */
   const GAMES = {
-    g300: { t: 'Le 300', icon: '🎯', st: '10 volées de 3 flèches, total sur 300.', how: 'Faites le meilleur total possible. Votre record personnel est gardé sur ce téléphone.', ends: 10, per: 3, multi: true },
-    g10:  { t: 'Chasse aux 10', icon: '🟡', st: '6 volées de 3 flèches : on ne compte que les 10.', how: 'Chaque 10 rapporte 1 point (10+ et 10++ compris). À égalité, le total des points départage.', ends: 6, per: 3, multi: true },
+    g300: { t: 'Le 300', icon: '🎯', st: '10 volées de 3 flèches, total sur 300.', how: 'Faites le meilleur total possible. Votre record personnel est gardé sur ce téléphone.', ends: 10, per: 3, multi: true, volley: (p, vol) => vol.reduce((t, a) => t + a.s, 0) },
+    g10:  { t: 'Chasse aux 10', icon: '🟡', st: '6 volées de 3 flèches : on ne compte que les 10.', how: 'Chaque 10 rapporte 1 point (10+ et 10++ compris). À égalité, le total des points départage.', ends: 6, per: 3, multi: true, volley: (p, vol) => vol.filter(a => a.s === 10).length },
     ech:  { t: 'L’échelle', icon: '🪜', st: 'Un palier à franchir à chaque volée, 3 vies.', how: 'Départ à 21 points pour 3 flèches. Volée réussie : le palier monte d’un point. Volée ratée : une vie en moins. Le score est le dernier palier franchi.', per: 3, multi: true },
     // Précision
     couleur: { cat: 'prec', t: 'Une seule couleur', icon: '🎨', st: 'Pioupiou tire une couleur au sort à chaque volée.', how: 'À chaque volée, une couleur est imposée (jaune, rouge, bleu, noir ou blanc). Chaque flèche dans cette couleur rapporte 1 point. 6 volées de 3 flèches.', ends: 6, per: 3, multi: true,
@@ -317,5 +317,6 @@
     if (G) gameView(root); else homeView(root);
   }
 
+  CT.defisGames = GAMES;
   CT.defisUI = { render, badgeCount: () => { const b = badges(); return [b.filter(x => x.p >= 1).length, b.length]; } };
 })();

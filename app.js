@@ -1,7 +1,7 @@
 /* Démarrage : navigation par onglets (#accueil, #seances, #chrono, #manuel ; #fleches et #reglements ouvrent le Manuel), thème, stockage */
 (function(){
   const CT = window.CT;
-  const TABS = ['accueil', 'defis', 'videos', 'arcs', 'seances', 'chrono', 'manuel'];
+  const TABS = ['accueil', 'defis', 'videos', 'arcs', 'concours', 'seances', 'chrono', 'manuel'];
   const ALIAS = { fleches: ['manuel', 'arrows'], reglements: ['manuel', 'rules'], reglages: ['manuel', 'manual'] };
   let current = null;
 
@@ -12,7 +12,7 @@
     TABS.forEach(t => {
       const sec = document.getElementById('view-' + t); if (sec) sec.hidden = t !== name;
     });
-    const tabName = name === 'defis' || name === 'arcs' ? 'accueil' : name === 'videos' ? 'manuel' : name;   // les Défis s'ouvrent depuis l'accueil
+    const tabName = name === 'defis' || name === 'arcs' || name === 'concours' ? 'accueil' : name === 'videos' ? 'manuel' : name;   // les Défis s'ouvrent depuis l'accueil
     CT.$$('.tabbar a').forEach(a => {
       if (a.dataset.tab === tabName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -22,6 +22,7 @@
     if (name === 'defis') CT.defisUI.render();
     if (name === 'videos') CT.videosUI.render();
     if (name === 'arcs') CT.arcsUI.render();
+    if (name === 'concours') CT.concoursUI.render();
   }
   function route(){ show((location.hash || '').replace('#', '')); }
 
