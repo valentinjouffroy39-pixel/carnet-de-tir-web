@@ -1,10 +1,10 @@
-/* Pioupiou, le caneton de la 1re Cie : mascotte qui guide l'archer (bulles, conseils, encouragements) */
+/* Pioupiou, le poussin de la 1re Cie : mascotte qui guide l'archer (bulles, conseils, encouragements) */
 (function(){
   const CT = window.CT, h = CT.h;
   const IMG = 'canard.png';
   const pick = a => a[Math.floor(Date.now() / 864e5) % a.length]; // une phrase par jour, stable
 
-  /* Bulle : avatar du canard + texte. opts : { title, mood:'happy'|'think'|'cheer'|'calm', small, cls, flip } */
+  /* Bulle : avatar de Pioupiou + texte. opts : { title, mood:'happy'|'think'|'cheer'|'calm', small, cls, flip } */
   CT.duck = function(content, opts){
     opts = opts || {};
     const bubble = h('div', { class: 'duck-bubble' });
@@ -22,7 +22,7 @@
     return CT.duck(text, { title: 'Le conseil de Pioupiou', small: true, cls: 'duck-tip', mood: 'think' });
   };
 
-  /* Remplace le paragraphe d'introduction d'une vue par une bulle du canard */
+  /* Remplace le paragraphe d'introduction d'une vue par une bulle de Pioupiou */
   CT.duckify = function(root){
     const lead = root && root.querySelector(':scope > p.lead');
     if (!lead) return;
@@ -35,7 +35,7 @@
     const hr = new Date().getHours();
     const salut = hr < 6 ? 'Encore debout ?' : hr < 12 ? 'Bonjour, archer !' : hr < 18 ? 'Salut, archer !' : 'Bonsoir, archer !';
     let msg;
-    if (!list.length) msg = 'Coin ! Moi c’est Pioupiou, le caneton de la 1re Cie. Créez votre première séance : vous photographiez le blason, vous touchez chaque flèche, et je compte les points pour vous.';
+    if (!list.length) msg = 'Piou piou ! Moi c’est Pioupiou, le poussin de la 1re Cie. Créez votre première séance : vous photographiez le blason, vous touchez chaque flèche, et je compte les points pour vous.';
     else if (lastAvg != null && prevAvg != null && lastAvg > prevAvg + 0.05) msg = 'Votre dernière séance est meilleure que la précédente (' + CT.num(lastAvg, 1) + ' par flèche). On continue sur cette lancée ?';
     else if (lastAvg != null && prevAvg != null && lastAvg < prevAvg - 0.05) msg = 'La dernière séance était un peu en dessous. Pas de panique : regardez le nuage de points, il dit souvent quoi corriger.';
     else msg = pick(['Prêt pour une nouvelle volée ? Touchez « Nouvelle séance » pour commencer.',
@@ -49,7 +49,7 @@
     const avg = st && st.avg != null ? st.avg : null;
     let title = 'Mon avis sur ce groupe', mood = 'think';
     if (avg != null){
-      if (avg >= 9.3){ title = 'Bravo, quel groupe !'; mood = 'cheer'; }
+      if (avg >= 9.3){ title = 'Piou piou ! Quel groupe !'; mood = 'cheer'; }
       else if (avg >= 8.5){ title = 'Très joli tir !'; mood = 'cheer'; }
       else if (avg >= 7){ title = 'C’est du solide'; mood = 'happy'; }
       else { title = 'On progresse, flèche après flèche'; mood = 'calm'; }
