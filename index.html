@@ -130,7 +130,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
 <script src="app.js"></script>
 <script>
   // Fonctionnement hors ligne : les fichiers de l'appli sont gardés sur le téléphone
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator){
+    // nouvelle version de l'appli : on recharge une fois pour l'utiliser tout de suite
+    const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl && !reloaded){ reloaded = true; location.reload(); } });
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}));
+  }
 </script>
 </body>
 </html>

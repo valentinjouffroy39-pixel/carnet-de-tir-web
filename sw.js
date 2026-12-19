@@ -1,5 +1,5 @@
-// Cache hors ligne du Carnet de tir (version ee94836bcf)
-const CACHE = 'carnet-tir-ee94836bcf';
+// Cache hors ligne du Carnet de tir (version bb12377aee)
+const CACHE = 'carnet-tir-bb12377aee';
 const FILES = [
   './',
   './app.js',
@@ -46,7 +46,8 @@ const FILES = [
   './watch.js'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' : on prend toujours les fichiers frais du serveur, pas une copie gardée par le navigateur
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
