@@ -4,7 +4,7 @@
 (function(){
   const CT = window.CT;
   // Valeurs du projet Firebase du club (à remplir une fois le projet créé) ; sinon saisies dans l'appli
-  const DEFAULT = { apiKey: '', databaseURL: '' };
+  const DEFAULT = { apiKey: 'AIzaSyAR7DfFIx_ZIV6-OnNoXspSd0T82ynpL6g', databaseURL: 'https://app-archers-de-lacuzon-default-rtdb.europe-west1.firebasedatabase.app' };
   const LS = 'carnet.cloud';
 
   const st = { cfg: null, uid: null, idToken: null, refreshToken: null, exp: 0 };
